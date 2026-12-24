@@ -63,6 +63,7 @@
       </div>
 
       <nav class="ui-sans flex flex-wrap items-center gap-1.5 text-xs font-medium">
+        <a href="#academics" class="rounded-lg px-2.5 py-1.5 text-slate-600 hover:bg-slate-100 hover:text-slate-900">Academics</a>
         <a href="#erp-workspace" class="rounded-lg px-2.5 py-1.5 text-slate-600 hover:bg-slate-100 hover:text-slate-900">R26 ERP</a>
         <a href="#crypto-inspector" class="rounded-lg px-2.5 py-1.5 text-slate-600 hover:bg-slate-100 hover:text-slate-900">Crypto DB</a>
         <button type="button" onclick="window.print()" class="rounded-lg border border-slate-300 bg-white px-3 py-1.5 font-semibold text-slate-800 hover:bg-slate-50">
@@ -94,14 +95,14 @@
 
           <!-- Direct Quick-Jump Links -->
           <div class="ui-sans flex flex-wrap gap-2 pt-2 text-xs">
-            <a href="#erp-workspace" class="rounded-lg bg-slate-900 px-3.5 py-2 font-semibold text-white hover:bg-slate-800">
+            <a href="#academics" class="rounded-lg bg-slate-900 px-3.5 py-2 font-semibold text-white hover:bg-slate-800">
+              Explore Schools &amp; Programs
+            </a>
+            <a href="#erp-workspace" class="rounded-lg border border-slate-300 bg-white px-3.5 py-2 font-semibold text-slate-800 hover:bg-slate-50">
               Open R26 ERP Workspace
             </a>
-            <a href="#crypto-inspector" class="rounded-lg border border-slate-300 bg-white px-3.5 py-2 font-semibold text-slate-800 hover:bg-slate-50">
+            <a href="#crypto-inspector" class="rounded-lg border border-slate-300 bg-slate-50 px-3.5 py-2 font-semibold text-slate-800 hover:bg-slate-100">
               Crypto DB Inspector
-            </a>
-            <a href="#deploy-guide" class="rounded-lg border border-slate-300 bg-slate-50 px-3.5 py-2 font-semibold text-slate-800 hover:bg-slate-100">
-              Deploy Guide
             </a>
           </div>
         </div>
@@ -132,6 +133,32 @@
           </div>
         </div>
       </div>
+    </section>
+
+    <!-- (1.5) SCHOOLS, DEPARTMENTS & OFFERED PROGRAMS (REGULATION R26) -->
+    <section id="academics" class="space-y-5">
+      <div class="flex flex-col justify-between gap-4 border-b border-slate-200 pb-4 lg:flex-row lg:items-end">
+        <div>
+          <div class="ui-sans inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-slate-50 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-slate-600 mb-2">
+            BHU &amp; Nalanda Inspired • Indian Knowledge Systems (IKS) + Modern Engineering
+          </div>
+          <h2 class="text-2xl font-bold text-slate-900">Schools, Departments &amp; Offered Programs (Regulation R26)</h2>
+          <p class="ui-sans mt-1 text-xs text-slate-600">
+            Explore 6 interdisciplinary schools spanning Technical Engineering, Vedic &amp; Classical Studies, Applied Sciences, and Computational Linguistics. Click any school to inspect its syllabus in the R26 ERP.
+          </p>
+        </div>
+
+        <!-- Category Filter Pills -->
+        <div class="ui-sans flex flex-wrap gap-1.5">
+          <button type="button" data-school-cat="ALL" onclick="setSchoolFilter('ALL')" class="school-cat-btn rounded-lg border border-slate-900 bg-slate-900 px-3 py-1.5 text-xs font-semibold text-white">All Schools</button>
+          <button type="button" data-school-cat="Technical & Engineering" onclick="setSchoolFilter('Technical & Engineering')" class="school-cat-btn rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50">Technical &amp; Engineering</button>
+          <button type="button" data-school-cat="Vedic & Classical Studies" onclick="setSchoolFilter('Vedic & Classical Studies')" class="school-cat-btn rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50">Vedic &amp; Classical Studies</button>
+          <button type="button" data-school-cat="Applied Sciences" onclick="setSchoolFilter('Applied Sciences')" class="school-cat-btn rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50">Applied Sciences</button>
+          <button type="button" data-school-cat="Linguistics & Heritage" onclick="setSchoolFilter('Linguistics & Heritage')" class="school-cat-btn rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50">Linguistics &amp; Heritage</button>
+        </div>
+      </div>
+
+      <div id="schools-grid" class="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3"></div>
     </section>
 
     <!-- (2) INTERACTIVE R26 AUTONOMOUS UNIVERSITY ERP PREVIEW -->
@@ -370,6 +397,81 @@
     // -----------------------------------------------------------------------
     // 2. ERP STATE (4 ROLES + MODULES)
     // -----------------------------------------------------------------------
+    const SCHOOLS = [
+      {
+        id: 'ai-cs',
+        name: 'School of Artificial Intelligence & Computer Engineering',
+        category: 'Technical & Engineering',
+        badge: 'Technical',
+        programs: ['B.Tech CSE (AI & ML)', 'M.Tech Generative AI & Distributed Systems'],
+        courses: [
+          'R26-CS301 Generative AI & LLM Engineering',
+          'R26-CS302 Full-Stack Cloud Systems (JS & Java Spring)',
+          'R26-CS303 Zero-Trust Cybersecurity & Web Crypto'
+        ]
+      },
+      {
+        id: 'ee-5g',
+        name: 'School of Electrical, 5G & Smart Grid Engineering',
+        category: 'Technical & Engineering',
+        badge: 'Technical',
+        programs: ['B.Tech EEE (Smart Grid & IoT)', 'M.Tech 5G Wireless & Power Systems'],
+        courses: [
+          'R26-EE301 Smart Grid Technologies with Cloud Computing',
+          'R26-EE302 5G Mobile Networks & Architecture',
+          'R26-EE303 Fuzzy Logic Load Frequency Control'
+        ]
+      },
+      {
+        id: 'vedic-phil',
+        name: 'School of Vedic, Philosophical & Classical Studies',
+        category: 'Vedic & Classical Studies',
+        badge: 'Vedic & Heritage • BHU & Nalanda',
+        programs: ['B.A. / M.A. Vedic Studies & Darshana', 'Integrated Diploma in Buddhist & Nalanda Studies'],
+        courses: [
+          'R26-VS101 Rigvedic & Upanishadic Philosophy',
+          'R26-VS102 Nyaya-Vaisheshika Logic & Epistemology',
+          'R26-VS103 Nalanda Tradition & Comparative Indian Philosophy'
+        ]
+      },
+      {
+        id: 'vedic-math',
+        name: 'School of Vedic Mathematics, Astronomy & Jyotirvigyan',
+        category: 'Vedic & Classical Studies',
+        badge: 'Vedic & Applied Sciences',
+        programs: ['B.Sc. (Hons.) Mathematical Sciences & IKS', 'M.Sc. Siddhantic Astronomy'],
+        courses: [
+          'R26-VM201 Vedic Mathematics & High-Speed Mental Algorithms',
+          'R26-VM202 Surya Siddhanta & Archaeo-Astronomy',
+          'R26-VM203 Indian Architecture (Vastu Shastra) & Spatial Geometry'
+        ]
+      },
+      {
+        id: 'applied-sci',
+        name: 'School of Applied Sciences & Ayurveda Biology',
+        category: 'Applied Sciences',
+        badge: 'Applied Sciences',
+        programs: ['B.Sc. Applied Physics & Sustainable Energy', 'M.Sc. Computational Biology & Ayurvedic Sciences'],
+        courses: [
+          'R26-AS201 Principles of Ayurveda & Medicinal Botany',
+          'R26-AS202 Yoga Psychology & Bio-Energy Systems',
+          'R26-AS203 Quantum Mechanics & Renewable Energy Materials'
+        ]
+      },
+      {
+        id: 'linguistics',
+        name: 'School of Linguistics, Sanskrit & Computational Philology',
+        category: 'Linguistics & Heritage',
+        badge: 'Linguistics & Heritage',
+        programs: ['B.A. / M.A. Sanskrit & Classical Languages', 'Certificate in Paninian Grammar & NLP'],
+        courses: [
+          'R26-LG101 Paninian Ashtadhyayi & Formal Linguistics',
+          'R26-LG102 Pali, Prakrit & Classical Manuscriptology',
+          'R26-LG103 Computational Linguistics & Indic Language NLP (Sanskrit, Hindi, Telugu, Tamil, Marathi, Punjabi, Urdu)'
+        ]
+      }
+    ];
+
     const ROLE_META = {
       student: { label: 'Student', scope: 'READ:SELF / APPLY:DRIVES', canMutate: false },
       faculty: { label: 'Faculty / Staff', scope: 'WRITE:ATTENDANCE / SYLLABUS', canMutate: true },
@@ -380,6 +482,8 @@
     const appState = {
       erpRole: 'student',
       erpTab: 'admissions',
+      schoolCategory: 'ALL',
+      librarySchoolFilter: 'ALL',
       minCgpaCutoff: 7.5,
       revealPlaintext: false,
       admissions: [
@@ -400,9 +504,24 @@
         { code: 'EE26602', subject: 'Smart Grid Cloud Systems', credits: 3, marks: 84 }
       ],
       library: [
-        { code: 'SYL-R26-AI', title: 'R26 Syllabus: Azure AI Foundry & LLMs', type: 'Syllabus', status: 'Available' },
-        { code: 'LAB-R26-5G', title: '5G Slicing & Cisco ACL Lab Manual', type: 'Lab Manual', status: 'Signed URL Ready' },
-        { code: 'LIB-R26-SG', title: 'Microgrids & Reactive Power Reference', type: 'Library', status: '3/5 Copies' }
+        { schoolId: 'ai-cs', code: 'R26-CS301', title: 'Generative AI & LLM Engineering', type: 'Syllabus', status: 'Available' },
+        { schoolId: 'ai-cs', code: 'R26-CS302', title: 'Full-Stack Cloud Systems (JS & Java Spring)', type: 'Lab Manual', status: 'Signed URL Ready' },
+        { schoolId: 'ai-cs', code: 'R26-CS303', title: 'Zero-Trust Cybersecurity & Web Crypto', type: 'Library', status: '5/6 Copies' },
+        { schoolId: 'ee-5g', code: 'R26-EE301', title: 'Smart Grid Technologies with Cloud Computing', type: 'Syllabus', status: 'Available' },
+        { schoolId: 'ee-5g', code: 'R26-EE302', title: '5G Mobile Networks & Architecture', type: 'Lab Manual', status: 'Signed URL Ready' },
+        { schoolId: 'ee-5g', code: 'R26-EE303', title: 'Fuzzy Logic Load Frequency Control', type: 'Library', status: '3/5 Copies' },
+        { schoolId: 'vedic-phil', code: 'R26-VS101', title: 'Rigvedic & Upanishadic Philosophy', type: 'Syllabus', status: 'Available' },
+        { schoolId: 'vedic-phil', code: 'R26-VS102', title: 'Nyaya-Vaisheshika Logic & Epistemology', type: 'Library', status: '4/5 Copies' },
+        { schoolId: 'vedic-phil', code: 'R26-VS103', title: 'Nalanda Tradition & Comparative Indian Philosophy', type: 'Archive', status: 'Available' },
+        { schoolId: 'vedic-math', code: 'R26-VM201', title: 'Vedic Mathematics & High-Speed Mental Algorithms', type: 'Syllabus', status: 'Available' },
+        { schoolId: 'vedic-math', code: 'R26-VM202', title: 'Surya Siddhanta & Archaeo-Astronomy', type: 'Library', status: '2/3 Copies' },
+        { schoolId: 'vedic-math', code: 'R26-VM203', title: 'Indian Architecture (Vastu Shastra) & Spatial Geometry', type: 'Lab Manual', status: 'Signed URL Ready' },
+        { schoolId: 'applied-sci', code: 'R26-AS201', title: 'Principles of Ayurveda & Medicinal Botany', type: 'Syllabus', status: 'Available' },
+        { schoolId: 'applied-sci', code: 'R26-AS202', title: 'Yoga Psychology & Bio-Energy Systems', type: 'Library', status: '6/6 Copies' },
+        { schoolId: 'applied-sci', code: 'R26-AS203', title: 'Quantum Mechanics & Renewable Energy Materials', type: 'Lab Manual', status: 'Signed URL Ready' },
+        { schoolId: 'linguistics', code: 'R26-LG101', title: 'Paninian Ashtadhyayi & Formal Linguistics', type: 'Syllabus', status: 'Available' },
+        { schoolId: 'linguistics', code: 'R26-LG102', title: 'Pali, Prakrit & Classical Manuscriptology', type: 'Archive', status: 'Available' },
+        { schoolId: 'linguistics', code: 'R26-LG103', title: 'Computational Linguistics & Indic Language NLP', type: 'Lab Manual', status: 'Signed URL Ready' }
       ],
       studentsPlacement: [
         { roll: '26R26CS041', name: 'Rohan Verma', dept: 'CSE', cgpa: 8.94, arrears: 0 },
@@ -471,48 +590,72 @@
     }
 
     // -----------------------------------------------------------------------
-    // 3. CREDENTIALS RENDERING (INSIDE FOOTER COLLAPSIBLE PANEL)
+    // 3.5 SCHOOLS & DEPARTMENTS RENDERING
     // -----------------------------------------------------------------------
-    function renderCredentials() {
-      const q = (document.getElementById('cred-search')?.value || '').trim().toLowerCase();
-      const domain = document.getElementById('cred-domain')?.value || 'ALL';
-      const grid = document.getElementById('credentials-grid');
-      if (!grid) return;
-
-      const filtered = CREDENTIALS.filter(c => {
-        const matchDomain = domain === 'ALL' || c.domain === domain;
-        const matchQ = !q || c.title.toLowerCase().includes(q) || c.issuer.toLowerCase().includes(q) || c.id.toLowerCase().includes(q);
-        return matchDomain && matchQ;
+    function setSchoolFilter(cat) {
+      appState.schoolCategory = cat;
+      document.querySelectorAll('.school-cat-btn').forEach(btn => {
+        const active = btn.dataset.schoolCat === cat;
+        btn.className = active
+          ? 'school-cat-btn rounded-lg border border-slate-900 bg-slate-900 px-3 py-1.5 text-xs font-semibold text-white'
+          : 'school-cat-btn rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50';
       });
+      renderSchools();
+    }
 
-      if (!filtered.length) {
-        grid.innerHTML = '<div class="col-span-full rounded-xl border border-slate-200 bg-slate-50 p-6 text-center ui-sans text-xs text-slate-500">No credentials match your search or domain filter.</div>';
-        return;
+    function openSchoolSyllabus(schoolId) {
+      const school = SCHOOLS.find(s => s.id === schoolId);
+      appState.librarySchoolFilter = schoolId;
+      appState.erpTab = 'library';
+      renderErpChrome();
+      renderErpPanel();
+      if (school) {
+        addAudit(`Opened Syllabus & Library filtered to ${school.name}`, 'info');
+        showToast(`Filtered syllabus: ${school.name}`);
       }
+      document.getElementById('erp-workspace').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
 
-      grid.innerHTML = filtered.map(c => {
-        const href = buildVerifyHref(c);
-        return `
-          <article class="flex flex-col justify-between rounded-xl border border-slate-200 bg-slate-50/40 p-4">
-            <div class="space-y-1.5">
-              <div class="ui-sans flex items-center justify-between gap-2">
-                <span class="rounded-md border border-slate-200 bg-white px-2 py-0.5 text-[10px] font-semibold text-slate-700">${c.domain}</span>
-                <span class="text-[11px] text-slate-500">${c.date}</span>
-              </div>
-              <h4 class="text-sm font-bold text-slate-900">${c.title}</h4>
-              <p class="ui-sans text-xs text-slate-600">${c.issuer} • <span class="font-mono text-[10px] text-slate-500">${c.type}</span></p>
+    function renderSchools() {
+      const grid = document.getElementById('schools-grid');
+      if (!grid) return;
+      const list = appState.schoolCategory === 'ALL'
+        ? SCHOOLS
+        : SCHOOLS.filter(s => s.category === appState.schoolCategory);
+
+      grid.innerHTML = list.map(s => `
+        <article
+          onclick="openSchoolSyllabus('${s.id}')"
+          role="button"
+          tabindex="0"
+          onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openSchoolSyllabus('${s.id}');}"
+          class="group flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-5 transition-colors hover:border-slate-400 hover:bg-slate-50/40 cursor-pointer"
+        >
+          <div class="space-y-3">
+            <div class="ui-sans flex items-center justify-between gap-2">
+              <span class="rounded-md border border-slate-200 bg-slate-50 px-2 py-0.5 text-[10px] font-semibold text-slate-700">${s.badge}</span>
+              <span class="text-[11px] font-medium text-slate-400 group-hover:text-slate-700">Syllabus →</span>
             </div>
-            <div class="ui-sans mt-3 flex items-center justify-between gap-2 border-t border-slate-200 pt-2.5 text-xs">
-              <button type="button" onclick="copyText('${c.id}')" class="rounded-md border border-slate-200 bg-white px-2 py-1 font-mono text-[11px] text-slate-800 hover:bg-slate-100" title="Copy verification ID">
-                ID: ${c.id}
-              </button>
-              <a href="${href}" target="_blank" rel="noopener noreferrer" class="font-semibold text-slate-900 underline underline-offset-4 hover:text-slate-600">
-                Verify ↗
-              </a>
+            <h3 class="text-base font-bold leading-snug text-slate-900">${s.name}</h3>
+            <div class="ui-sans space-y-1">
+              <div class="text-[10px] font-semibold uppercase tracking-wide text-slate-500">Programs Offered</div>
+              <ul class="space-y-1 text-xs text-slate-700">
+                ${s.programs.map(p => `<li class="flex items-start gap-1.5"><span class="text-slate-400">•</span><span>${p}</span></li>`).join('')}
+              </ul>
             </div>
-          </article>
-        `;
-      }).join('');
+            <div class="ui-sans space-y-1 pt-1 border-t border-slate-100">
+              <div class="text-[10px] font-semibold uppercase tracking-wide text-slate-500">Flagship R26 Courses</div>
+              <ul class="space-y-1 text-[11px] text-slate-600">
+                ${s.courses.map(c => `<li class="leading-snug">${c}</li>`).join('')}
+              </ul>
+            </div>
+          </div>
+          <div class="ui-sans mt-4 pt-3 border-t border-slate-200 flex items-center justify-between text-xs font-semibold text-slate-900">
+            <span>View in Syllabus &amp; Library</span>
+            <span class="transition-transform group-hover:translate-x-0.5">↗</span>
+          </div>
+        </article>
+      `).join('');
     }
 
     // -----------------------------------------------------------------------
@@ -689,18 +832,31 @@
       }
 
       if (appState.erpTab === 'library') {
+        const activeFilter = appState.librarySchoolFilter || 'ALL';
+        const items = activeFilter === 'ALL'
+          ? appState.library
+          : appState.library.filter(item => item.schoolId === activeFilter);
         panel.innerHTML = `
-          <div class="ui-sans grid grid-cols-1 gap-3 md:grid-cols-3">
-            ${appState.library.map(item => `
-              <div class="rounded-xl border border-slate-200 p-4 space-y-2">
-                <div class="text-[10px] font-semibold uppercase tracking-wide text-slate-500">${item.type} • ${item.code}</div>
-                <div class="text-xs font-bold text-slate-900">${item.title}</div>
-                <div class="flex items-center justify-between pt-2 text-[11px] text-slate-600">
-                  <span>${item.status}</span>
-                  <button type="button" onclick="addAudit('Issued signed access for ${item.code}', 'info'); showToast('Signed access logged')" class="font-semibold text-slate-900 underline">Open</button>
+          <div class="ui-sans space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <h3 class="text-sm font-bold text-slate-900">Syllabus &amp; Digital Library (${items.length} Resources)</h3>
+              <select onchange="appState.librarySchoolFilter=this.value; renderErpPanel();" class="rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-medium text-slate-800 focus:border-slate-500 focus:outline-none">
+                <option value="ALL" ${activeFilter === 'ALL' ? 'selected' : ''}>All 6 Schools</option>
+                ${SCHOOLS.map(s => `<option value="${s.id}" ${activeFilter === s.id ? 'selected' : ''}>${s.name}</option>`).join('')}
+              </select>
+            </div>
+            <div class="grid grid-cols-1 gap-3 md:grid-cols-3">
+              ${items.map(item => `
+                <div class="rounded-xl border border-slate-200 p-4 space-y-2">
+                  <div class="text-[10px] font-semibold uppercase tracking-wide text-slate-500">${item.type} • ${item.code}</div>
+                  <div class="text-xs font-bold text-slate-900">${item.title}</div>
+                  <div class="flex items-center justify-between pt-2 text-[11px] text-slate-600">
+                    <span>${item.status}</span>
+                    <button type="button" onclick="addAudit('Issued signed access for ${item.code}', 'info'); showToast('Signed access logged')" class="font-semibold text-slate-900 underline">Open</button>
+                  </div>
                 </div>
-              </div>
-            `).join('')}
+              `).join('')}
+            </div>
           </div>
         `;
         return;
@@ -837,6 +993,7 @@
 
     // Boot
     (async function init() {
+      renderSchools();
       renderErpChrome();
       renderErpPanel();
       addAudit('Initialized HTVAS R26 Autonomous University ERP', 'info');
