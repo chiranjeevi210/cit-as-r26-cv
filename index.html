@@ -63,7 +63,6 @@
       </div>
 
       <nav class="ui-sans flex flex-wrap items-center gap-1.5 text-xs font-medium">
-        <a href="#credentials" class="rounded-lg px-2.5 py-1.5 text-slate-600 hover:bg-slate-100 hover:text-slate-900">Credentials</a>
         <a href="#erp-workspace" class="rounded-lg px-2.5 py-1.5 text-slate-600 hover:bg-slate-100 hover:text-slate-900">R26 ERP</a>
         <a href="#crypto-inspector" class="rounded-lg px-2.5 py-1.5 text-slate-600 hover:bg-slate-100 hover:text-slate-900">Crypto DB</a>
         <a href="#deploy-guide" class="rounded-lg px-2.5 py-1.5 text-slate-600 hover:bg-slate-100 hover:text-slate-900">Deploy Guide</a>
@@ -98,9 +97,6 @@
           <div class="ui-sans flex flex-wrap gap-2 pt-2 text-xs">
             <a href="#erp-workspace" class="rounded-lg bg-slate-900 px-3.5 py-2 font-semibold text-white hover:bg-slate-800">
               Open R26 ERP Workspace
-            </a>
-            <a href="#credentials" class="rounded-lg border border-slate-300 bg-white px-3.5 py-2 font-semibold text-slate-800 hover:bg-slate-50">
-              Credentials Ledger
             </a>
             <a href="#crypto-inspector" class="rounded-lg border border-slate-300 bg-white px-3.5 py-2 font-semibold text-slate-800 hover:bg-slate-50">
               Crypto DB Inspector
@@ -139,31 +135,7 @@
       </div>
     </section>
 
-    <!-- (2) VERIFIED CREDENTIALS LEDGER (11 CERTIFICATES) -->
-    <section id="credentials" class="space-y-5">
-      <div class="flex flex-col justify-between gap-4 border-b border-slate-200 pb-4 sm:flex-row sm:items-end">
-        <div>
-          <h2 class="text-2xl font-bold text-slate-900">Verified Credentials Ledger</h2>
-          <p class="ui-sans mt-1 text-xs text-slate-600">
-            11 unique industry specializations &amp; professional certificates. Filter by domain, search IDs, or copy verification codes.
-          </p>
-        </div>
-        <div class="ui-sans flex flex-wrap items-center gap-2">
-          <input id="cred-search" type="search" oninput="renderCredentials()" placeholder="Search title, issuer, ID..." class="w-56 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs text-slate-900 focus:border-slate-500 focus:outline-none" />
-          <select id="cred-domain" onchange="renderCredentials()" class="rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-medium text-slate-800 focus:border-slate-500 focus:outline-none">
-            <option value="ALL">All Domains</option>
-            <option value="AI & ML">AI &amp; ML</option>
-            <option value="Full-Stack">Full-Stack</option>
-            <option value="Cybersecurity & Net">Cybersecurity &amp; Net</option>
-            <option value="5G & Smart Grid">5G &amp; Smart Grid</option>
-          </select>
-        </div>
-      </div>
-
-      <div id="credentials-grid" class="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3"></div>
-    </section>
-
-    <!-- (3) INTERACTIVE R26 AUTONOMOUS UNIVERSITY ERP PREVIEW -->
+    <!-- (2) INTERACTIVE R26 AUTONOMOUS UNIVERSITY ERP PREVIEW -->
     <section id="erp-workspace" class="space-y-5">
       <div class="flex flex-col justify-between gap-4 border-b border-slate-200 pb-4 lg:flex-row lg:items-end">
         <div>
@@ -201,7 +173,7 @@
       </div>
     </section>
 
-    <!-- (4) ZERO-TRUST CRYPTO DB INSPECTOR & LIVE AUDIT LOG -->
+    <!-- (3) ZERO-TRUST CRYPTO DB INSPECTOR & LIVE AUDIT LOG -->
     <section id="crypto-inspector" class="grid grid-cols-1 gap-6 lg:grid-cols-12">
       <div class="lg:col-span-7 rounded-2xl border border-slate-200 bg-white p-6 space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-3">
@@ -245,7 +217,7 @@
       </div>
     </section>
 
-    <!-- (5) STEP-BY-STEP WINDOWS 10 + POWERSHELL + GIT + VERCEL GUIDE -->
+    <!-- (4) STEP-BY-STEP WINDOWS 10 + POWERSHELL + GIT + VERCEL GUIDE -->
     <section id="deploy-guide" class="rounded-2xl border border-slate-200 bg-white p-6 sm:p-8 space-y-5">
       <div class="flex flex-col justify-between gap-3 border-b border-slate-200 pb-4 sm:flex-row sm:items-end">
         <div>
@@ -293,12 +265,12 @@ git push -u origin main</pre>
 
   </main>
 
-  <!-- (6) FOOTER WITH PLATFORM ARCHITECT CARD (OPTION 2) -->
+  <!-- (5) FOOTER WITH PLATFORM ARCHITECT CARD & COLLAPSIBLE VERIFIED CREDENTIALS -->
   <footer class="no-print border-t border-slate-200 bg-slate-50/60 py-8">
     <div class="mx-auto max-w-7xl space-y-6 px-4 sm:px-6 lg:px-8">
 
       <!-- Compact Platform Architect Card -->
-      <div class="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6">
+      <div class="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 space-y-5">
         <div class="flex flex-col gap-5 lg:flex-row lg:items-start lg:justify-between">
           <div class="max-w-2xl space-y-2">
             <div class="ui-sans text-[11px] font-semibold uppercase tracking-wide text-slate-500">
@@ -311,8 +283,18 @@ git push -u origin main</pre>
               Applied AI &amp; Generative Systems • Full-Stack Cloud Engineering • Zero-Trust Cybersecurity • 5G &amp; Smart Grid Architecture
             </p>
 
-            <!-- Direct Academic & Developer Verification Links -->
-            <div class="ui-sans flex flex-wrap gap-1.5 pt-2 text-[11px]">
+            <!-- Direct Academic & Developer Verification Links + Verify Credentials Trigger -->
+            <div class="ui-sans flex flex-wrap items-center gap-1.5 pt-2 text-[11px]">
+              <button
+                type="button"
+                id="verify-creds-toggle"
+                aria-expanded="false"
+                aria-controls="footer-credentials-panel"
+                onclick="toggleCredentialsPanel()"
+                class="rounded-lg border border-emerald-700 bg-emerald-700 px-3 py-1 font-semibold text-white hover:bg-emerald-800 transition-colors"
+              >
+                Verify Credentials (11)
+              </button>
               <a href="https://scholar.google.com/citations?user=o0nn0UoAAAAJ" target="_blank" rel="noopener noreferrer" class="rounded-lg border border-slate-300 bg-white px-2.5 py-1 font-semibold text-slate-800 hover:bg-slate-50">
                 Google Scholar · o0nn0UoAAAAJ ↗
               </a>
@@ -354,6 +336,33 @@ git push -u origin main</pre>
             </div>
           </div>
         </div>
+
+        <!-- HIDDEN / COLLAPSIBLE VERIFIED CREDENTIALS LEDGER PANEL -->
+        <div id="footer-credentials-panel" class="hidden border-t border-slate-200 pt-5 space-y-4">
+          <div class="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
+            <div>
+              <h3 class="text-lg font-bold text-slate-900">Verified Credentials Ledger (11)</h3>
+              <p class="ui-sans text-xs text-slate-600">
+                Industry specializations &amp; professional certificates. Search by title/issuer/ID, filter by domain, or copy verification IDs.
+              </p>
+            </div>
+            <div class="ui-sans flex flex-wrap items-center gap-2">
+              <input id="cred-search" type="search" oninput="renderCredentials()" placeholder="Search title, issuer, ID..." class="w-52 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs text-slate-900 focus:border-slate-500 focus:outline-none" />
+              <select id="cred-domain" onchange="renderCredentials()" class="rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-medium text-slate-800 focus:border-slate-500 focus:outline-none">
+                <option value="ALL">All Domains</option>
+                <option value="AI & ML">AI &amp; ML</option>
+                <option value="Full-Stack">Full-Stack</option>
+                <option value="Cybersecurity & Net">Cybersecurity &amp; Net</option>
+                <option value="5G & Smart Grid">5G &amp; Smart Grid</option>
+              </select>
+              <button type="button" onclick="toggleCredentialsPanel()" class="rounded-lg border border-slate-300 bg-slate-50 px-2.5 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-100">
+                Hide Panel
+              </button>
+            </div>
+          </div>
+
+          <div id="credentials-grid" class="grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-3"></div>
+        </div>
       </div>
 
       <div class="ui-sans flex flex-col items-center justify-between gap-2 text-xs text-slate-500 sm:flex-row">
@@ -365,21 +374,45 @@ git push -u origin main</pre>
 
   <script>
     // -----------------------------------------------------------------------
-    // 1. VERIFIED CREDENTIALS DATA (11 CERTIFICATES)
+    // 1. VERIFIED CREDENTIALS DATA (11 CERTIFICATES - ON-DEMAND IN FOOTER)
     // -----------------------------------------------------------------------
     const CREDENTIALS = [
-      { title: '5G Mobile Networks Specialization', issuer: 'LearnQuest (Coursera)', date: 'Nov 26, 2026', id: 'JL36LWC90HVL', domain: '5G & Smart Grid', url: 'https://coursera.org/verify/specialization/JL36LWC90HVL' },
-      { title: 'IBM AI Developer Professional Certificate', issuer: 'IBM Skills Network', date: 'Jun 29, 2026', id: 'E06UAT9KFM8S', domain: 'AI & ML', url: 'https://coursera.org/verify/professional-cert/E06UAT9KFM8S' },
-      { title: 'IBM Full-Stack JavaScript Developer', issuer: 'IBM Skills Network', date: 'Sep 3, 2026', id: 'L2Q2VEP5W243', domain: 'Full-Stack', url: 'https://coursera.org/verify/professional-cert/L2Q2VEP5W243' },
-      { title: 'IBM Java Developer Professional Certificate', issuer: 'SkillUp / IBM', date: 'Jul 2, 2026', id: 'CGMXJ0SN33A5', domain: 'Full-Stack', url: 'https://coursera.org/verify/professional-cert/CGMXJ0SN33A5' },
-      { title: 'Introduction to Front-End Development', issuer: 'Meta (Coursera)', date: 'Dec 23, 2026', id: 'TSY7VBODCOUT', domain: 'Full-Stack', url: 'https://coursera.org/verify/TSY7VBODCOUT' },
-      { title: 'Microsoft AI & ML Engineering', issuer: 'Microsoft', date: 'Jul 9, 2026', id: '5SGHZ101WA4W', domain: 'AI & ML', url: 'https://coursera.org/verify/professional-cert/5SGHZ101WA4W' },
-      { title: 'Microsoft Cybersecurity Analyst', issuer: 'Microsoft', date: 'Dec 4, 2026', id: 'OP433E0YKLDB', domain: 'Cybersecurity & Net', url: 'https://coursera.org/verify/professional-cert/OP433E0YKLDB' },
-      { title: 'Foundations of Cybersecurity, Networking & Cloud', issuer: 'Microsoft', date: 'Dec 4, 2026', id: '0JJJDS5OPVPI', domain: 'Cybersecurity & Net', url: 'https://coursera.org/verify/specialization/0JJJDS5OPVPI' },
-      { title: 'Microsoft Generative AI Engineering', issuer: 'Microsoft', date: 'Dec 20, 2026', id: '9KTH94HTD2LR', domain: 'AI & ML', url: 'https://coursera.org/verify/professional-cert/9KTH94HTD2LR' },
-      { title: 'Network Fundamentals Specialization', issuer: 'Cisco', date: 'Dec 16, 2026', id: '5G78T3KM1V6O', domain: 'Cybersecurity & Net', url: 'https://coursera.org/verify/specialization/5G78T3KM1V6O' },
-      { title: 'Smart Grid Technologies with Cloud Computing', issuer: 'L&T EduTech', date: 'Nov 10, 2026', id: '25B900WRHLB5', domain: '5G & Smart Grid', url: 'https://coursera.org/verify/specialization/25B900WRHLB5' }
+      { title: '5G Mobile Networks Specialization', issuer: 'LearnQuest', date: 'Nov 26, 2026', id: 'JL36LWC90HVL', type: 'specialization', domain: '5G & Smart Grid' },
+      { title: 'IBM AI Developer Professional Certificate', issuer: 'IBM Skills Network', date: 'Jun 29, 2026', id: 'E06UAT9KFM8S', type: 'professional-cert', domain: 'AI & ML' },
+      { title: 'IBM Full-Stack JavaScript Developer', issuer: 'IBM Skills Network', date: 'Sep 3, 2026', id: 'L2Q2VEP5W243', type: 'professional-cert', domain: 'Full-Stack' },
+      { title: 'IBM Java Developer Professional Certificate', issuer: 'SkillUp / IBM', date: 'Jul 2, 2026', id: 'CGMXJ0SN33A5', type: 'professional-cert', domain: 'Full-Stack' },
+      { title: 'Introduction to Front-End Development', issuer: 'Meta', date: 'Dec 23, 2026', id: 'TSY7VBODCOUT', type: 'course', domain: 'Full-Stack' },
+      { title: 'Microsoft AI & ML Engineering', issuer: 'Microsoft', date: 'Jul 9, 2026', id: '5SGHZ101WA4W', type: 'professional-cert', domain: 'AI & ML' },
+      { title: 'Microsoft Cybersecurity Analyst', issuer: 'Microsoft', date: 'Dec 4, 2026', id: 'OP433E0YKLDB', type: 'professional-cert', domain: 'Cybersecurity & Net' },
+      { title: 'Microsoft Foundations of Cybersecurity, Networking & Cloud Systems', issuer: 'Microsoft', date: 'Dec 4, 2026', id: '0JJJDS5OPVPI', type: 'specialization', domain: 'Cybersecurity & Net' },
+      { title: 'Microsoft Generative AI Engineering', issuer: 'Microsoft', date: 'Dec 20, 2026', id: '9KTH94HTD2LR', type: 'professional-cert', domain: 'AI & ML' },
+      { title: 'Network Fundamentals Specialization', issuer: 'Cisco', date: 'Dec 16, 2026', id: '5G78T3KM1V6O', type: 'specialization', domain: 'Cybersecurity & Net' },
+      { title: 'Smart Grid Technologies with Cloud Computing Solutions', issuer: 'L&T EduTech', date: 'Nov 10, 2026', id: '25B900WRHLB5', type: 'specialization', domain: '5G & Smart Grid' }
     ];
+
+    function buildVerifyHref(cred) {
+      const base = 'https://coursera.org/verify/';
+      if (cred.type === 'course') return base + cred.id;
+      return base + cred.type + '/' + cred.id;
+    }
+
+    function toggleCredentialsPanel() {
+      const panel = document.getElementById('footer-credentials-panel');
+      const btn = document.getElementById('verify-creds-toggle');
+      const isHidden = panel.classList.contains('hidden');
+      if (isHidden) {
+        panel.classList.remove('hidden');
+        btn.setAttribute('aria-expanded', 'true');
+        btn.textContent = 'Hide Credentials (11)';
+        renderCredentials();
+        addAudit('Expanded footer Verified Credentials Ledger (11)', 'info');
+        panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      } else {
+        panel.classList.add('hidden');
+        btn.setAttribute('aria-expanded', 'false');
+        btn.textContent = 'Verify Credentials (11)';
+      }
+    }
 
     // -----------------------------------------------------------------------
     // 2. ERP STATE (4 ROLES + MODULES)
@@ -485,12 +518,13 @@ git push -u origin main</pre>
     }
 
     // -----------------------------------------------------------------------
-    // 3. CREDENTIALS RENDERING
+    // 3. CREDENTIALS RENDERING (INSIDE FOOTER COLLAPSIBLE PANEL)
     // -----------------------------------------------------------------------
     function renderCredentials() {
       const q = (document.getElementById('cred-search')?.value || '').trim().toLowerCase();
       const domain = document.getElementById('cred-domain')?.value || 'ALL';
       const grid = document.getElementById('credentials-grid');
+      if (!grid) return;
 
       const filtered = CREDENTIALS.filter(c => {
         const matchDomain = domain === 'ALL' || c.domain === domain;
@@ -498,26 +532,34 @@ git push -u origin main</pre>
         return matchDomain && matchQ;
       });
 
-      grid.innerHTML = filtered.map(c => `
-        <article class="flex flex-col justify-between rounded-xl border border-slate-200 bg-white p-5">
-          <div class="space-y-2">
-            <div class="ui-sans flex items-center justify-between gap-2">
-              <span class="rounded-md border border-slate-200 bg-slate-50 px-2 py-0.5 text-[10px] font-semibold text-slate-700">${c.domain}</span>
-              <span class="text-[11px] text-slate-500">${c.date}</span>
+      if (!filtered.length) {
+        grid.innerHTML = '<div class="col-span-full rounded-xl border border-slate-200 bg-slate-50 p-6 text-center ui-sans text-xs text-slate-500">No credentials match your search or domain filter.</div>';
+        return;
+      }
+
+      grid.innerHTML = filtered.map(c => {
+        const href = buildVerifyHref(c);
+        return `
+          <article class="flex flex-col justify-between rounded-xl border border-slate-200 bg-slate-50/40 p-4">
+            <div class="space-y-1.5">
+              <div class="ui-sans flex items-center justify-between gap-2">
+                <span class="rounded-md border border-slate-200 bg-white px-2 py-0.5 text-[10px] font-semibold text-slate-700">${c.domain}</span>
+                <span class="text-[11px] text-slate-500">${c.date}</span>
+              </div>
+              <h4 class="text-sm font-bold text-slate-900">${c.title}</h4>
+              <p class="ui-sans text-xs text-slate-600">${c.issuer} • <span class="font-mono text-[10px] text-slate-500">${c.type}</span></p>
             </div>
-            <h3 class="text-base font-bold text-slate-900">${c.title}</h3>
-            <p class="ui-sans text-xs text-slate-600">${c.issuer}</p>
-          </div>
-          <div class="ui-sans mt-4 flex items-center justify-between gap-2 border-t border-slate-100 pt-3 text-xs">
-            <button type="button" onclick="copyText('${c.id}')" class="rounded-md border border-slate-200 bg-slate-50 px-2 py-1 font-mono text-[11px] text-slate-800 hover:bg-slate-100" title="Copy verification ID">
-              ID: ${c.id}
-            </button>
-            <a href="${c.url}" target="_blank" rel="noopener noreferrer" class="font-semibold text-slate-900 underline underline-offset-4 hover:text-slate-600">
-              Verify ↗
-            </a>
-          </div>
-        </article>
-      `).join('');
+            <div class="ui-sans mt-3 flex items-center justify-between gap-2 border-t border-slate-200 pt-2.5 text-xs">
+              <button type="button" onclick="copyText('${c.id}')" class="rounded-md border border-slate-200 bg-white px-2 py-1 font-mono text-[11px] text-slate-800 hover:bg-slate-100" title="Copy verification ID">
+                ID: ${c.id}
+              </button>
+              <a href="${href}" target="_blank" rel="noopener noreferrer" class="font-semibold text-slate-900 underline underline-offset-4 hover:text-slate-600">
+                Verify ↗
+              </a>
+            </div>
+          </article>
+        `;
+      }).join('');
     }
 
     // -----------------------------------------------------------------------
@@ -842,7 +884,6 @@ git push -u origin main</pre>
 
     // Boot
     (async function init() {
-      renderCredentials();
       renderErpChrome();
       renderErpPanel();
       addAudit('Initialized HTVAS R26 Autonomous University ERP', 'info');
