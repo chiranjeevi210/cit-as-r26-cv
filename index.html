@@ -65,6 +65,7 @@
       <nav class="ui-sans flex flex-wrap items-center gap-1.5 text-xs font-medium">
         <a href="#academics" class="rounded-lg px-2.5 py-1.5 text-slate-600 hover:bg-slate-100 hover:text-slate-900">Academics</a>
         <a href="#erp-workspace" class="rounded-lg px-2.5 py-1.5 text-slate-600 hover:bg-slate-100 hover:text-slate-900">R26 ERP</a>
+        <a href="#architecture-transparency" class="rounded-lg px-2.5 py-1.5 text-slate-600 hover:bg-slate-100 hover:text-slate-900">Architecture</a>
         <a href="#crypto-inspector" class="rounded-lg px-2.5 py-1.5 text-slate-600 hover:bg-slate-100 hover:text-slate-900">Crypto DB</a>
         <button type="button" onclick="window.print()" class="rounded-lg border border-slate-300 bg-white px-3 py-1.5 font-semibold text-slate-800 hover:bg-slate-50">
           Print / Save PDF
@@ -135,6 +136,31 @@
       </div>
     </section>
 
+    <!-- (1.2) 60-SECOND GUIDED WALKTHROUGH BAR FOR TECHNICAL RECRUITERS -->
+    <section id="guided-walkthrough" class="no-print rounded-2xl border border-slate-200 bg-slate-50/60 p-5 space-y-4">
+      <div class="flex flex-col justify-between gap-3 lg:flex-row lg:items-center">
+        <div>
+          <div class="ui-sans text-[10px] font-semibold uppercase tracking-wider text-emerald-700">
+            Recruiter Walkthrough • 60-Second Guided Tour
+          </div>
+          <h2 class="text-lg font-bold text-slate-900">Interactive Architecture &amp; ERP Verification Flow</h2>
+          <p id="walkthrough-caption" class="ui-sans text-xs text-slate-600">
+            Step 1 of 5: Switch RBAC role to Placement Cell to unlock eligibility mutations.
+          </p>
+        </div>
+        <div class="ui-sans flex flex-wrap items-center gap-2">
+          <button type="button" onclick="runNextWalkthroughStep()" class="rounded-lg bg-slate-900 px-3.5 py-2 text-xs font-semibold text-white hover:bg-slate-800">
+            Run Next Step →
+          </button>
+          <button type="button" onclick="resetWalkthroughDemo()" class="rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-100">
+            Reset Demo
+          </button>
+        </div>
+      </div>
+
+      <div id="walkthrough-steps" class="ui-sans grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-5"></div>
+    </section>
+
     <!-- (1.5) SCHOOLS, DEPARTMENTS & OFFERED PROGRAMS (REGULATION R26) -->
     <section id="academics" class="space-y-5">
       <div class="flex flex-col justify-between gap-4 border-b border-slate-200 pb-4 lg:flex-row lg:items-end">
@@ -197,6 +223,74 @@
 
         <div id="erp-panel" class="p-5 sm:p-6"></div>
       </div>
+    </section>
+
+    <!-- (2.5) ARCHITECTURE TRANSPARENCY PANEL (SIMULATION VS PRODUCTION CONTRACTS) -->
+    <section id="architecture-transparency" class="rounded-2xl border border-slate-200 bg-white p-6 space-y-5">
+      <div class="flex flex-col justify-between gap-3 border-b border-slate-200 pb-4 lg:flex-row lg:items-end">
+        <div>
+          <div class="ui-sans inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-slate-50 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-slate-600 mb-2">
+            Recruiter Transparency Matrix • Zero Ambiguity
+          </div>
+          <h2 class="text-2xl font-bold text-slate-900">Architecture Transparency: Live Simulation vs. Production Contracts</h2>
+          <p class="ui-sans mt-1 text-xs text-slate-600">
+            Explicitly separates client-side recruiter demos from server-enforced Supabase PostgreSQL, Row-Level Security (RLS), <code class="text-[11px]">pgvector</code>, and KMS signing contracts.
+          </p>
+        </div>
+        <button type="button" onclick="copyContractSql()" class="ui-sans shrink-0 rounded-lg border border-slate-300 bg-slate-50 px-3 py-1.5 text-xs font-semibold text-slate-800 hover:bg-slate-100">
+          Copy SQL / RLS Contract
+        </button>
+      </div>
+
+      <div class="ui-sans grid grid-cols-1 gap-4 lg:grid-cols-2">
+        <div class="rounded-xl border border-slate-200 bg-slate-50/50 p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="text-xs font-bold uppercase tracking-wide text-slate-900">Current Browser Simulation (Static Demo)</h3>
+            <span class="rounded border border-slate-300 bg-white px-2 py-0.5 text-[10px] font-semibold text-slate-700">Client-Side</span>
+          </div>
+          <ul class="space-y-2 text-xs text-slate-700">
+            <li><strong class="text-slate-900">State &amp; Persistence:</strong> In-memory reactive state for instant recruiter testing without external credentials.</li>
+            <li><strong class="text-slate-900">RBAC Enforcement:</strong> UI-level role guards &amp; audit trail; server tokens should validate every mutation in production.</li>
+            <li><strong class="text-slate-900">Cryptography:</strong> Browser Web Crypto API (<code class="text-[11px]">HMAC-SHA256</code> blind index + <code class="text-[11px]">AES-256-GCM</code>) using a public demo seed.</li>
+            <li><strong class="text-slate-900">Search &amp; Files:</strong> Client-side department/keyword filtering with simulated signed-URL access logs.</li>
+          </ul>
+        </div>
+
+        <div class="rounded-xl border border-emerald-200 bg-emerald-50/30 p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="text-xs font-bold uppercase tracking-wide text-slate-900">Production Backend Contracts (Target Stack)</h3>
+            <span class="rounded border border-emerald-300 bg-emerald-50 px-2 py-0.5 text-[10px] font-semibold text-emerald-800">Server-Enforced</span>
+          </div>
+          <ul class="space-y-2 text-xs text-slate-700">
+            <li><strong class="text-slate-900">Database &amp; RLS:</strong> Supabase PostgreSQL with <code class="text-[11px]">auth.jwt()</code> claims restricting CoE/Faculty/Placement writes.</li>
+            <li><strong class="text-slate-900">Semantic Syllabus Search:</strong> <code class="text-[11px]">pgvector</code> embeddings across R26 technical, Vedic, and linguistic syllabi.</li>
+            <li><strong class="text-slate-900">Key Management:</strong> Server-side KMS/HSM pepper for blind indexes and per-tenant envelope encryption.</li>
+            <li><strong class="text-slate-900">Storage &amp; Audit:</strong> Private buckets with short-lived Edge Function signed URLs and immutable append-only logs.</li>
+          </ul>
+        </div>
+      </div>
+
+      <pre id="contract-sql-preview" class="overflow-x-auto rounded-xl border border-slate-200 bg-slate-50 p-4 font-mono text-[11px] leading-relaxed text-slate-800">-- Production Supabase PostgreSQL + RLS + pgvector Contract (HTVAS R26)
+CREATE EXTENSION IF NOT EXISTS vector;
+
+CREATE TABLE IF NOT EXISTS r26_syllabus_embeddings (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  school_id TEXT NOT NULL,
+  course_code TEXT NOT NULL,
+  title TEXT NOT NULL,
+  embedding VECTOR(1536)
+);
+
+ALTER TABLE r26_syllabus_embeddings ENABLE ROW LEVEL SECURITY;
+
+CREATE POLICY "Authenticated R26 read access"
+  ON r26_syllabus_embeddings FOR SELECT
+  TO authenticated USING (true);
+
+CREATE POLICY "Faculty and CoE write access"
+  ON r26_syllabus_embeddings FOR ALL
+  TO authenticated
+  USING ((auth.jwt() -> 'app_metadata' ->> 'role') IN ('faculty', 'admin'));</pre>
     </section>
 
     <!-- (3) ZERO-TRUST CRYPTO DB INSPECTOR & LIVE AUDIT LOG -->
@@ -991,11 +1085,133 @@
       copyText(document.getElementById('ps-commands').textContent.trim());
     }
 
+    // -----------------------------------------------------------------------
+    // 6. 60-SECOND GUIDED WALKTHROUGH & ARCHITECTURE CONTRACT HELPERS
+    // -----------------------------------------------------------------------
+    const WALKTHROUGH_STEPS = [
+      {
+        step: 1,
+        title: 'Switch Role',
+        detail: 'Switch RBAC context to Placement Cell to test eligibility write scope.',
+        targetId: 'erp-workspace',
+        action: () => {
+          setErpRole('placement');
+          setErpTab('placements');
+        }
+      },
+      {
+        step: 2,
+        title: 'Filter School/Syllabus',
+        detail: 'Open Vedic & Classical Studies (BHU/Nalanda) syllabus inside the ERP.',
+        targetId: 'erp-workspace',
+        action: () => {
+          openSchoolSyllabus('vedic-phil');
+        }
+      },
+      {
+        step: 3,
+        title: 'Test Placement Cutoff',
+        detail: 'Set CGPA cutoff to 7.8 and re-evaluate student eligibility.',
+        targetId: 'erp-workspace',
+        action: () => {
+          appState.minCgpaCutoff = 7.8;
+          setErpTab('placements');
+          addAudit('Walkthrough verified Placement cutoff at 7.8 CGPA', 'info');
+        }
+      },
+      {
+        step: 4,
+        title: 'Run HMAC Lookup',
+        detail: 'Compute HMAC-SHA256 blind index for 26R26CS041 and verify match.',
+        targetId: 'crypto-inspector',
+        action: async () => {
+          document.getElementById('lookup-username').value = '26R26CS041';
+          await runBlindLookupTest();
+        }
+      },
+      {
+        step: 5,
+        title: 'Inspect Audit Log',
+        detail: 'Review chronological RBAC & crypto events in the Live Audit Log.',
+        targetId: 'crypto-inspector',
+        action: () => {
+          addAudit('Completed 60-second recruiter walkthrough verification', 'info');
+        }
+      }
+    ];
+
+    let walkthroughIndex = 0;
+
+    function renderWalkthrough() {
+      const container = document.getElementById('walkthrough-steps');
+      const caption = document.getElementById('walkthrough-caption');
+      if (!container || !caption) return;
+
+      const current = WALKTHROUGH_STEPS[walkthroughIndex] || WALKTHROUGH_STEPS[0];
+      caption.textContent = `Step ${current.step} of ${WALKTHROUGH_STEPS.length}: ${current.detail}`;
+
+      container.innerHTML = WALKTHROUGH_STEPS.map((s, idx) => {
+        const isActive = idx === walkthroughIndex;
+        const isDone = idx < walkthroughIndex;
+        const cls = isActive
+          ? 'border-slate-900 bg-white text-slate-900'
+          : isDone
+            ? 'border-emerald-200 bg-emerald-50/50 text-slate-800'
+            : 'border-slate-200 bg-white/70 text-slate-500';
+        return `
+          <button type="button" onclick="jumpWalkthroughStep(${idx})" class="rounded-xl border p-3 text-left transition-colors ${cls}">
+            <div class="flex items-center justify-between text-[10px] font-bold uppercase tracking-wide">
+              <span>Step ${s.step}</span>
+              <span>${isActive ? 'Active' : isDone ? 'Done' : 'Ready'}</span>
+            </div>
+            <div class="mt-1 text-xs font-semibold">${s.title}</div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    async function jumpWalkthroughStep(idx) {
+      walkthroughIndex = Math.max(0, Math.min(WALKTHROUGH_STEPS.length - 1, idx));
+      const step = WALKTHROUGH_STEPS[walkthroughIndex];
+      await step.action();
+      renderWalkthrough();
+      const el = document.getElementById(step.targetId);
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    async function runNextWalkthroughStep() {
+      const step = WALKTHROUGH_STEPS[walkthroughIndex];
+      await step.action();
+      const el = document.getElementById(step.targetId);
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      walkthroughIndex = (walkthroughIndex + 1) % WALKTHROUGH_STEPS.length;
+      renderWalkthrough();
+    }
+
+    function resetWalkthroughDemo() {
+      walkthroughIndex = 0;
+      appState.minCgpaCutoff = 7.5;
+      appState.librarySchoolFilter = 'ALL';
+      appState.revealPlaintext = false;
+      document.getElementById('reveal-btn-label').textContent = 'Decrypt Session View';
+      setErpRole('student');
+      setErpTab('admissions');
+      renderCryptoRows();
+      renderWalkthrough();
+      showToast('Walkthrough & ERP demo reset');
+    }
+
+    function copyContractSql() {
+      const sql = document.getElementById('contract-sql-preview')?.textContent || '';
+      copyText(sql.trim());
+    }
+
     // Boot
     (async function init() {
       renderSchools();
       renderErpChrome();
       renderErpPanel();
+      renderWalkthrough();
       addAudit('Initialized HTVAS R26 Autonomous University ERP', 'info');
       await initCryptoKeys();
       await seedCryptoRecords();
