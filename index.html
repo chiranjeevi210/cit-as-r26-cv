@@ -45,6 +45,56 @@
     <span id="toast-text">Action completed.</span>
   </div>
 
+  <!-- MODAL: CONFIGURE HYBRID DATA SOURCE (SUPABASE / STATIC JSON / LOCAL DEMO) -->
+  <div id="datasource-modal" class="no-print fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 p-4 backdrop-blur-sm">
+    <div class="w-full max-w-lg rounded-2xl border border-slate-200 bg-white overflow-hidden">
+      <div class="flex items-center justify-between border-b border-slate-200 bg-slate-50 px-5 py-4">
+        <div>
+          <h3 class="text-sm font-bold text-slate-900">Configure Hybrid Data Source</h3>
+          <p class="ui-sans text-[11px] text-slate-500">Tier 1: Supabase REST → Tier 2: ./data/*.json → Tier 3: Local Demo Fallback</p>
+        </div>
+        <button type="button" onclick="closeDataSourceModal()" class="text-lg font-semibold text-slate-400 hover:text-slate-800">&times;</button>
+      </div>
+      <div class="ui-sans space-y-4 p-5 text-xs">
+        <div class="space-y-2">
+          <div class="font-semibold text-slate-800">Active Fetch Strategy</div>
+          <div class="grid grid-cols-2 gap-2">
+            <label class="flex cursor-pointer items-center gap-2 rounded-lg border border-slate-200 bg-slate-50 p-2.5 hover:border-slate-400">
+              <input type="radio" name="fetch-mode" value="hybrid" class="accent-slate-900" />
+              <span><strong>Hybrid (Auto)</strong><br><span class="text-[10px] text-slate-500">Supabase → JSON → Fallback</span></span>
+            </label>
+            <label class="flex cursor-pointer items-center gap-2 rounded-lg border border-slate-200 bg-slate-50 p-2.5 hover:border-slate-400">
+              <input type="radio" name="fetch-mode" value="json" class="accent-slate-900" />
+              <span><strong>Static JSON Only</strong><br><span class="text-[10px] text-slate-500">./data/*.json → Fallback</span></span>
+            </label>
+            <label class="flex cursor-pointer items-center gap-2 rounded-lg border border-slate-200 bg-slate-50 p-2.5 hover:border-slate-400">
+              <input type="radio" name="fetch-mode" value="supabase" class="accent-slate-900" />
+              <span><strong>Live Supabase</strong><br><span class="text-[10px] text-slate-500">REST API → Fallback</span></span>
+            </label>
+            <label class="flex cursor-pointer items-center gap-2 rounded-lg border border-slate-200 bg-slate-50 p-2.5 hover:border-slate-400">
+              <input type="radio" name="fetch-mode" value="local" class="accent-slate-900" />
+              <span><strong>Local Demo</strong><br><span class="text-[10px] text-slate-500">Embedded / localStorage</span></span>
+            </label>
+          </div>
+        </div>
+        <div class="space-y-2 border-t border-slate-200 pt-3">
+          <div>
+            <label class="mb-1 block font-semibold text-slate-700">Supabase Project URL (Optional)</label>
+            <input id="ds-sb-url" type="url" placeholder="https://xxxx.supabase.co" class="w-full rounded-lg border border-slate-300 px-3 py-2 font-mono text-[11px] focus:border-slate-500 focus:outline-none" />
+          </div>
+          <div>
+            <label class="mb-1 block font-semibold text-slate-700">Supabase Anon Key (Optional)</label>
+            <input id="ds-sb-key" type="password" placeholder="eyJhbGciOiJIUzI1NiIsInR5cCI6..." class="w-full rounded-lg border border-slate-300 px-3 py-2 font-mono text-[11px] focus:border-slate-500 focus:outline-none" />
+          </div>
+        </div>
+        <div class="flex items-center justify-end gap-2 pt-2">
+          <button type="button" onclick="closeDataSourceModal()" class="rounded-lg border border-slate-300 bg-white px-3.5 py-2 font-semibold text-slate-700 hover:bg-slate-50">Cancel</button>
+          <button type="button" onclick="saveDataSourceConfig()" class="rounded-lg bg-slate-900 px-4 py-2 font-semibold text-white hover:bg-slate-800">Save &amp; Re-fetch Active Module</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- Sticky Executive Navigation -->
   <header class="no-print sticky top-0 z-40 border-b border-slate-200 bg-white/95 backdrop-blur">
     <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6 lg:px-8">
@@ -207,6 +257,27 @@
       </div>
 
       <div class="rounded-2xl border border-slate-200 bg-white overflow-hidden">
+        <!-- Data Source Telemetry Bar -->
+        <div class="ui-sans flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 bg-white px-4 py-2.5 text-[11px]">
+          <div class="flex flex-wrap items-center gap-2">
+            <span id="telemetry-badge" class="inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-0.5 font-semibold text-emerald-800">
+              <span class="h-1.5 w-1.5 rounded-full bg-emerald-600"></span>
+              FALLBACK: Local Demo
+            </span>
+            <span id="telemetry-latency" class="rounded-md border border-slate-200 bg-slate-50 px-2 py-0.5 font-mono text-slate-600">0 ms</span>
+            <span id="telemetry-endpoint" class="hidden sm:inline font-mono text-[10px] text-slate-400">ready</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="refetchActiveTab()" class="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1 font-semibold text-slate-700 hover:bg-slate-100" title="Force re-fetch active module">
+              <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+              <span>Refresh</span>
+            </button>
+            <button type="button" onclick="openDataSourceModal()" class="rounded-lg border border-slate-300 bg-white px-2.5 py-1 font-semibold text-slate-800 hover:bg-slate-50">
+              Configure Data Source
+            </button>
+          </div>
+        </div>
+
         <!-- Module Sub-Tabs -->
         <div class="ui-sans flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 bg-slate-50/70 px-4 py-3">
           <div class="flex flex-wrap gap-1.5">
@@ -580,6 +651,11 @@ CREATE POLICY "Faculty and CoE write access"
       librarySchoolFilter: 'ALL',
       minCgpaCutoff: 7.5,
       revealPlaintext: false,
+      fetchMode: 'hybrid',
+      supabaseUrl: '',
+      supabaseAnonKey: '',
+      moduleCache: {},
+      lastTelemetry: { source: 'FALLBACK: Local Demo', tier: 'fallback', latencyMs: 0, endpoint: 'embedded' },
       admissions: [
         { id: 'R26-101', name: 'Ananya Rao', branch: 'CSE (AI & ML)', score: 94.2, status: 'Verified' },
         { id: 'R26-102', name: 'Karthik Nair', branch: 'ECE (5G Systems)', score: 89.6, status: 'Seat Allotted' },
@@ -765,7 +841,157 @@ CREATE POLICY "Faculty and CoE write access"
     function setErpTab(tab) {
       appState.erpTab = tab;
       renderErpChrome();
-      renderErpPanel();
+      fetchModuleData(tab).then(() => renderErpPanel());
+    }
+
+    function refetchActiveTab() {
+      const mod = appState.erpTab === 'library' ? 'library' : appState.erpTab;
+      delete appState.moduleCache[mod];
+      fetchModuleData(mod, true).then(() => renderErpPanel());
+    }
+
+    // -----------------------------------------------------------------------
+    // 4.5 HYBRID ON-DEMAND DATA FETCHING (SUPABASE -> JSON -> LOCAL FALLBACK)
+    // -----------------------------------------------------------------------
+    const MODULE_ENDPOINTS = {
+      schools: { supabase: '/rest/v1/schools?select=*', json: './data/schools.json' },
+      syllabus: { supabase: '/rest/v1/syllabus_units?select=*', json: './data/syllabus.json' },
+      library: { supabase: '/rest/v1/library_resources?select=*', json: './data/library.json' },
+      placements: { supabase: '/rest/v1/placement_records?select=*', json: './data/placements.json' },
+      admissions: { supabase: null, json: './data/admissions.json' },
+      attendance: { supabase: null, json: './data/attendance.json' },
+      results: { supabase: null, json: './data/results.json' }
+    };
+
+    function updateTelemetryUI(source, tier, latencyMs, endpoint) {
+      appState.lastTelemetry = { source, tier, latencyMs, endpoint };
+      const badge = document.getElementById('telemetry-badge');
+      const lat = document.getElementById('telemetry-latency');
+      const ep = document.getElementById('telemetry-endpoint');
+      if (badge) {
+        const cls = tier === 'supabase'
+          ? 'border-emerald-300 bg-emerald-50 text-emerald-900'
+          : tier === 'json'
+            ? 'border-sky-200 bg-sky-50 text-sky-900'
+            : 'border-slate-300 bg-slate-100 text-slate-700';
+        const dot = tier === 'supabase' ? 'bg-emerald-600' : tier === 'json' ? 'bg-sky-600' : 'bg-slate-500';
+        badge.className = `inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 font-semibold ${cls}`;
+        badge.innerHTML = `<span class="h-1.5 w-1.5 rounded-full ${dot}"></span>${source}`;
+      }
+      if (lat) lat.textContent = `${latencyMs} ms`;
+      if (ep) ep.textContent = endpoint;
+    }
+
+    function renderLoadingSkeleton() {
+      const panel = document.getElementById('erp-panel');
+      if (!panel) return;
+      panel.innerHTML = `
+        <div class="animate-pulse space-y-3 py-2">
+          <div class="h-4 w-48 rounded bg-slate-200"></div>
+          <div class="h-10 w-full rounded-xl bg-slate-100"></div>
+          <div class="h-10 w-full rounded-xl bg-slate-100"></div>
+          <div class="h-10 w-5/6 rounded-xl bg-slate-100"></div>
+        </div>
+      `;
+    }
+
+    function applyFetchedPayload(moduleName, data) {
+      if (!Array.isArray(data) || !data.length) return;
+      if (moduleName === 'admissions') appState.admissions = data;
+      if (moduleName === 'attendance') appState.attendance = data;
+      if (moduleName === 'results') appState.results = data;
+      if (moduleName === 'library') appState.library = data;
+      if (moduleName === 'placements') appState.studentsPlacement = data;
+    }
+
+    async function fetchModuleData(moduleName, force = false) {
+      const ep = MODULE_ENDPOINTS[moduleName] || MODULE_ENDPOINTS.admissions;
+      if (!force && appState.moduleCache[moduleName]) {
+        const cached = appState.moduleCache[moduleName];
+        updateTelemetryUI(cached.source + ' (cached)', cached.tier, 0, cached.endpoint);
+        return;
+      }
+
+      renderLoadingSkeleton();
+      const t0 = performance.now();
+      const mode = appState.fetchMode;
+
+      // Tier 1: Live Supabase REST API
+      if ((mode === 'hybrid' || mode === 'supabase') && ep.supabase && appState.supabaseUrl && appState.supabaseAnonKey) {
+        try {
+          const url = appState.supabaseUrl.replace(/\/$/, '') + ep.supabase;
+          const res = await fetch(url, {
+            headers: {
+              apikey: appState.supabaseAnonKey,
+              Authorization: `Bearer ${appState.supabaseAnonKey}`
+            }
+          });
+          if (res.ok) {
+            const json = await res.json();
+            const ms = Math.max(1, Math.round(performance.now() - t0));
+            applyFetchedPayload(moduleName, json);
+            const meta = { source: 'LIVE: Supabase REST', tier: 'supabase', endpoint: ep.supabase };
+            appState.moduleCache[moduleName] = meta;
+            updateTelemetryUI(meta.source, meta.tier, ms, meta.endpoint);
+            addAudit(`FETCH [${moduleName}] via LIVE Supabase REST (${ms} ms)`, 'info');
+            return;
+          }
+        } catch (err) { /* fall through to Tier 2 */ }
+      }
+
+      // Tier 2: Static Repo JSON (./data/*.json)
+      if ((mode === 'hybrid' || mode === 'json') && ep.json) {
+        try {
+          const res = await fetch(ep.json, { cache: 'no-store' });
+          if (res.ok) {
+            const json = await res.json();
+            const ms = Math.max(1, Math.round(performance.now() - t0));
+            applyFetchedPayload(moduleName, json);
+            const meta = { source: `STATIC: ${ep.json}`, tier: 'json', endpoint: ep.json };
+            appState.moduleCache[moduleName] = meta;
+            updateTelemetryUI(meta.source, meta.tier, ms, meta.endpoint);
+            addAudit(`FETCH [${moduleName}] via Static JSON ${ep.json} (${ms} ms)`, 'info');
+            return;
+          }
+        } catch (err) { /* fall through to Tier 3 */ }
+      }
+
+      // Tier 3: Embedded / localStorage Fallback
+      await new Promise(r => setTimeout(r, 120));
+      const ms = Math.max(1, Math.round(performance.now() - t0));
+      const meta = { source: 'FALLBACK: Local Demo', tier: 'fallback', endpoint: 'embedded-memory' };
+      appState.moduleCache[moduleName] = meta;
+      updateTelemetryUI(meta.source, meta.tier, ms, meta.endpoint);
+      addAudit(`FETCH [${moduleName}] via Local Demo Fallback (${ms} ms)`, 'info');
+    }
+
+    function openDataSourceModal() {
+      const m = document.getElementById('datasource-modal');
+      document.querySelectorAll('input[name="fetch-mode"]').forEach(r => {
+        r.checked = r.value === appState.fetchMode;
+      });
+      document.getElementById('ds-sb-url').value = appState.supabaseUrl || '';
+      document.getElementById('ds-sb-key').value = appState.supabaseAnonKey || '';
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+
+    function closeDataSourceModal() {
+      const m = document.getElementById('datasource-modal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    function saveDataSourceConfig() {
+      const selected = document.querySelector('input[name="fetch-mode"]:checked');
+      appState.fetchMode = selected ? selected.value : 'hybrid';
+      appState.supabaseUrl = document.getElementById('ds-sb-url').value.trim();
+      appState.supabaseAnonKey = document.getElementById('ds-sb-key').value.trim();
+      appState.moduleCache = {};
+      closeDataSourceModal();
+      showToast(`Data source set to ${appState.fetchMode.toUpperCase()}`);
+      addAudit(`DATA_SOURCE_MODE changed to ${appState.fetchMode.toUpperCase()}`, 'info');
+      fetchModuleData(appState.erpTab, true).then(() => renderErpPanel());
     }
 
     function renderErpChrome() {
@@ -1210,6 +1436,7 @@ CREATE POLICY "Faculty and CoE write access"
     (async function init() {
       renderSchools();
       renderErpChrome();
+      await fetchModuleData(appState.erpTab);
       renderErpPanel();
       renderWalkthrough();
       addAudit('Initialized HTVAS R26 Autonomous University ERP', 'info');
