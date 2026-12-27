@@ -759,7 +759,7 @@ CREATE POLICY "Public read admissions" ON admissions FOR SELECT USING (true);</p
       attendance: { supabase: null, json: './data/attendance.json' },
       results: { supabase: null, json: './data/results.json' },
       library: { supabase: '/rest/v1/library_resources?select=*', json: './data/library.json' },
-      placements: { supabase: null, json: './data/placements.json' }
+      placements: { supabase: '/rest/v1/placement_records?select=*', json: './data/placements.json' }
     };
 
     function updateTelemetryUI(source, tier, latencyMs, endpoint) {
