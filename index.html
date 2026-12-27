@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230f172a'/%3E%3Ctext x='16' y='21' text-anchor='middle' fill='%23fff' font-family='sans-serif' font-size='11' font-weight='700'%3ER26%3C/text%3E%3C/svg%3E" />
   <title>Hindustan Technical, Vedic and Applied Studies — Regulation R26 Autonomous ERP</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
@@ -18,7 +19,6 @@
     };
   </script>
   <style>
-    /* Crisp minimalist light-mode academic & corporate styling */
     html, body {
       background-color: #FFFFFF;
       color: #0F172A;
@@ -80,16 +80,19 @@
         <div class="space-y-2 border-t border-slate-200 pt-3">
           <div>
             <label class="mb-1 block font-semibold text-slate-700">Supabase Project URL (Optional)</label>
-            <input id="ds-sb-url" type="url" placeholder="https://xxxx.supabase.co" class="w-full rounded-lg border border-slate-300 px-3 py-2 font-mono text-[11px] focus:border-slate-500 focus:outline-none" />
+            <input id="ds-sb-url" type="url" placeholder="https://olzzceayppfnugnpgwxv.supabase.co" class="w-full rounded-lg border border-slate-300 px-3 py-2 font-mono text-[11px] focus:border-slate-500 focus:outline-none" />
           </div>
           <div>
-            <label class="mb-1 block font-semibold text-slate-700">Supabase Anon Key (Optional)</label>
-            <input id="ds-sb-key" type="password" placeholder="eyJhbGciOiJIUzI1NiIsInR5cCI6..." class="w-full rounded-lg border border-slate-300 px-3 py-2 font-mono text-[11px] focus:border-slate-500 focus:outline-none" />
+            <label class="mb-1 block font-semibold text-slate-700">Supabase Publishable / Anon Key (Optional)</label>
+            <input id="ds-sb-key" type="password" placeholder="sb_publishable_... or eyJhbGciOiJIUzI1NiIs..." class="w-full rounded-lg border border-slate-300 px-3 py-2 font-mono text-[11px] focus:border-slate-500 focus:outline-none" />
           </div>
         </div>
-        <div class="flex items-center justify-end gap-2 pt-2">
-          <button type="button" onclick="closeDataSourceModal()" class="rounded-lg border border-slate-300 bg-white px-3.5 py-2 font-semibold text-slate-700 hover:bg-slate-50">Cancel</button>
-          <button type="button" onclick="saveDataSourceConfig()" class="rounded-lg bg-slate-900 px-4 py-2 font-semibold text-white hover:bg-slate-800">Save &amp; Re-fetch Active Module</button>
+        <div class="flex items-center justify-between gap-2 pt-2">
+          <button type="button" onclick="clearSavedDataSourceConfig()" class="rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-[11px] font-semibold text-slate-600 hover:bg-slate-100">Clear Saved</button>
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="closeDataSourceModal()" class="rounded-lg border border-slate-300 bg-white px-3.5 py-2 font-semibold text-slate-700 hover:bg-slate-50">Cancel</button>
+            <button type="button" onclick="saveDataSourceConfig()" class="rounded-lg bg-slate-900 px-4 py-2 font-semibold text-white hover:bg-slate-800">Save &amp; Re-fetch Active Module</button>
+          </div>
         </div>
       </div>
     </div>
@@ -144,7 +147,6 @@
             A unified, role-based autonomous university platform spanning the complete student lifecycle—from merit-based admission intake and attendance tracking to 10-point SGPA result processing, digital syllabus/library access, and automated placement eligibility screening.
           </p>
 
-          <!-- Direct Quick-Jump Links -->
           <div class="ui-sans flex flex-wrap gap-2 pt-2 text-xs">
             <a href="#academics" class="rounded-lg bg-slate-900 px-3.5 py-2 font-semibold text-white hover:bg-slate-800">
               Explore Schools &amp; Programs
@@ -158,7 +160,6 @@
           </div>
         </div>
 
-        <!-- Quick 4-Role Portal Switcher Card -->
         <div class="ui-sans w-full rounded-xl border border-slate-200 bg-slate-50/70 p-4 lg:w-80 shrink-0 space-y-3">
           <div>
             <div class="text-xs font-bold text-slate-900">Quick Portal Access (4 Roles)</div>
@@ -186,7 +187,7 @@
       </div>
     </section>
 
-    <!-- (1.2) 60-SECOND GUIDED WALKTHROUGH BAR FOR TECHNICAL RECRUITERS -->
+    <!-- (1.2) 60-SECOND GUIDED WALKTHROUGH BAR -->
     <section id="guided-walkthrough" class="no-print rounded-2xl border border-slate-200 bg-slate-50/60 p-5 space-y-4">
       <div class="flex flex-col justify-between gap-3 lg:flex-row lg:items-center">
         <div>
@@ -207,11 +208,10 @@
           </button>
         </div>
       </div>
-
       <div id="walkthrough-steps" class="ui-sans grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-5"></div>
     </section>
 
-    <!-- (1.5) SCHOOLS, DEPARTMENTS & OFFERED PROGRAMS (REGULATION R26) -->
+    <!-- (1.5) SCHOOLS, DEPARTMENTS & OFFERED PROGRAMS -->
     <section id="academics" class="space-y-5">
       <div class="flex flex-col justify-between gap-4 border-b border-slate-200 pb-4 lg:flex-row lg:items-end">
         <div>
@@ -220,11 +220,9 @@
           </div>
           <h2 class="text-2xl font-bold text-slate-900">Schools, Departments &amp; Offered Programs (Regulation R26)</h2>
           <p class="ui-sans mt-1 text-xs text-slate-600">
-            Explore 6 interdisciplinary schools spanning Technical Engineering, Vedic &amp; Classical Studies, Applied Sciences, and Computational Linguistics. Click any school to inspect its syllabus in the R26 ERP.
+            Explore 6 interdisciplinary schools spanning Technical Engineering, Vedic &amp; Classical Studies, Applied Sciences, and Computational Linguistics.
           </p>
         </div>
-
-        <!-- Category Filter Pills -->
         <div class="ui-sans flex flex-wrap gap-1.5">
           <button type="button" data-school-cat="ALL" onclick="setSchoolFilter('ALL')" class="school-cat-btn rounded-lg border border-slate-900 bg-slate-900 px-3 py-1.5 text-xs font-semibold text-white">All Schools</button>
           <button type="button" data-school-cat="Technical & Engineering" onclick="setSchoolFilter('Technical & Engineering')" class="school-cat-btn rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50">Technical &amp; Engineering</button>
@@ -233,7 +231,6 @@
           <button type="button" data-school-cat="Linguistics & Heritage" onclick="setSchoolFilter('Linguistics & Heritage')" class="school-cat-btn rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50">Linguistics &amp; Heritage</button>
         </div>
       </div>
-
       <div id="schools-grid" class="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3"></div>
     </section>
 
@@ -246,8 +243,6 @@
             Interactive 4-role campus engine covering Admissions, Attendance, CoE SGPA Results, Syllabus/Library, and Placement Eligibility.
           </p>
         </div>
-
-        <!-- 4-Role Switcher -->
         <div class="ui-sans flex flex-wrap gap-1.5 rounded-xl border border-slate-200 bg-slate-50 p-1">
           <button type="button" data-erp-role="student" onclick="setErpRole('student')" class="erp-role-btn rounded-lg px-3 py-1.5 text-xs font-semibold">Student</button>
           <button type="button" data-erp-role="faculty" onclick="setErpRole('faculty')" class="erp-role-btn rounded-lg px-3 py-1.5 text-xs font-semibold">Faculty / Staff</button>
@@ -296,7 +291,7 @@
       </div>
     </section>
 
-    <!-- (2.5) ARCHITECTURE TRANSPARENCY PANEL (SIMULATION VS PRODUCTION CONTRACTS) -->
+    <!-- (2.5) ARCHITECTURE TRANSPARENCY PANEL -->
     <section id="architecture-transparency" class="rounded-2xl border border-slate-200 bg-white p-6 space-y-5">
       <div class="flex flex-col justify-between gap-3 border-b border-slate-200 pb-4 lg:flex-row lg:items-end">
         <div>
@@ -320,7 +315,7 @@
             <span class="rounded border border-slate-300 bg-white px-2 py-0.5 text-[10px] font-semibold text-slate-700">Client-Side</span>
           </div>
           <ul class="space-y-2 text-xs text-slate-700">
-            <li><strong class="text-slate-900">State &amp; Persistence:</strong> In-memory reactive state for instant recruiter testing without external credentials.</li>
+            <li><strong class="text-slate-900">State &amp; Persistence:</strong> In-memory reactive state + <code class="text-[11px]">localStorage</code> data-source config for instant recruiter testing.</li>
             <li><strong class="text-slate-900">RBAC Enforcement:</strong> UI-level role guards &amp; audit trail; server tokens should validate every mutation in production.</li>
             <li><strong class="text-slate-900">Cryptography:</strong> Browser Web Crypto API (<code class="text-[11px]">HMAC-SHA256</code> blind index + <code class="text-[11px]">AES-256-GCM</code>) using a public demo seed.</li>
             <li><strong class="text-slate-900">Search &amp; Files:</strong> Client-side department/keyword filtering with simulated signed-URL access logs.</li>
@@ -344,24 +339,16 @@
       <pre id="contract-sql-preview" class="overflow-x-auto rounded-xl border border-slate-200 bg-slate-50 p-4 font-mono text-[11px] leading-relaxed text-slate-800">-- Production Supabase PostgreSQL + RLS + pgvector Contract (HTVAS R26)
 CREATE EXTENSION IF NOT EXISTS vector;
 
-CREATE TABLE IF NOT EXISTS r26_syllabus_embeddings (
-  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-  school_id TEXT NOT NULL,
-  course_code TEXT NOT NULL,
-  title TEXT NOT NULL,
-  embedding VECTOR(1536)
+CREATE TABLE IF NOT EXISTS admissions (
+  id TEXT PRIMARY KEY,
+  name TEXT NOT NULL,
+  branch TEXT NOT NULL,
+  score NUMERIC(5,2) NOT NULL,
+  status TEXT NOT NULL
 );
 
-ALTER TABLE r26_syllabus_embeddings ENABLE ROW LEVEL SECURITY;
-
-CREATE POLICY "Authenticated R26 read access"
-  ON r26_syllabus_embeddings FOR SELECT
-  TO authenticated USING (true);
-
-CREATE POLICY "Faculty and CoE write access"
-  ON r26_syllabus_embeddings FOR ALL
-  TO authenticated
-  USING ((auth.jwt() -> 'app_metadata' ->> 'role') IN ('faculty', 'admin'));</pre>
+ALTER TABLE admissions ENABLE ROW LEVEL SECURITY;
+CREATE POLICY "Public read admissions" ON admissions FOR SELECT USING (true);</pre>
     </section>
 
     <!-- (3) ZERO-TRUST CRYPTO DB INSPECTOR & LIVE AUDIT LOG -->
@@ -410,11 +397,9 @@ CREATE POLICY "Faculty and CoE write access"
 
   </main>
 
-  <!-- (5) FOOTER WITH PLATFORM ARCHITECT CARD & COLLAPSIBLE VERIFIED CREDENTIALS -->
+  <!-- (5) FOOTER -->
   <footer class="no-print border-t border-slate-200 bg-slate-50/60 py-8">
     <div class="mx-auto max-w-7xl space-y-6 px-4 sm:px-6 lg:px-8">
-
-      <!-- Compact Platform Architect Card -->
       <div class="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 space-y-5">
         <div class="flex flex-col gap-5 lg:flex-row lg:items-start lg:justify-between">
           <div class="max-w-2xl space-y-2">
@@ -427,8 +412,6 @@ CREATE POLICY "Faculty and CoE write access"
             <p class="ui-sans text-xs leading-relaxed text-slate-600">
               Applied AI &amp; Generative Systems • Full-Stack Cloud Engineering • Zero-Trust Cybersecurity • 5G &amp; Smart Grid Architecture
             </p>
-
-            <!-- Direct Academic & Developer Verification Links + Verify Credentials Trigger -->
             <div class="ui-sans flex flex-wrap items-center gap-1.5 pt-2 text-[11px]">
               <button
                 type="button"
@@ -440,18 +423,6 @@ CREATE POLICY "Faculty and CoE write access"
               >
                 Verify Credentials (11)
               </button>
-              <a href="https://scholar.google.com/citations?user=o0nn0UoAAAAJ" target="_blank" rel="noopener noreferrer" class="rounded-lg border border-slate-300 bg-white px-2.5 py-1 font-semibold text-slate-800 hover:bg-slate-50">
-                Google Scholar · o0nn0UoAAAAJ ↗
-              </a>
-              <a href="https://orcid.org/0000-0002-7895-407X" target="_blank" rel="noopener noreferrer" class="rounded-lg border border-slate-300 bg-white px-2.5 py-1 font-semibold text-slate-800 hover:bg-slate-50">
-                ORCID · 0000-0002-7895-407X ↗
-              </a>
-              <a href="https://www.scopus.com/authid/detail.uri?authorId=58316331900" target="_blank" rel="noopener noreferrer" class="rounded-lg border border-slate-300 bg-white px-2.5 py-1 font-semibold text-slate-800 hover:bg-slate-50">
-                Scopus · 58316331900 ↗
-              </a>
-              <a href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer" class="rounded-lg border border-slate-300 bg-white px-2.5 py-1 font-semibold text-slate-800 hover:bg-slate-50">
-                LinkedIn ↗
-              </a>
               <a href="https://github.com/chiranjeevi210" target="_blank" rel="noopener noreferrer" class="rounded-lg border border-slate-900 bg-slate-900 px-2.5 py-1 font-semibold text-white hover:bg-slate-800">
                 GitHub · chiranjeevi210 ↗
               </a>
@@ -461,7 +432,6 @@ CREATE POLICY "Faculty and CoE write access"
             </div>
           </div>
 
-          <!-- 4 Compact Metrics -->
           <div class="ui-sans grid w-full grid-cols-2 gap-2.5 sm:grid-cols-4 lg:w-auto lg:grid-cols-2 shrink-0">
             <div class="rounded-lg border border-slate-200 bg-slate-50 px-3 py-2">
               <div class="text-[10px] font-medium text-slate-500">Verified Credentials</div>
@@ -482,14 +452,11 @@ CREATE POLICY "Faculty and CoE write access"
           </div>
         </div>
 
-        <!-- HIDDEN / COLLAPSIBLE VERIFIED CREDENTIALS LEDGER PANEL -->
         <div id="footer-credentials-panel" class="hidden border-t border-slate-200 pt-5 space-y-4">
           <div class="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
             <div>
               <h3 class="text-lg font-bold text-slate-900">Verified Credentials Ledger (11)</h3>
-              <p class="ui-sans text-xs text-slate-600">
-                Industry specializations &amp; professional certificates. Search by title/issuer/ID, filter by domain, or copy verification IDs.
-              </p>
+              <p class="ui-sans text-xs text-slate-600">Industry specializations &amp; professional certificates.</p>
             </div>
             <div class="ui-sans flex flex-wrap items-center gap-2">
               <input id="cred-search" type="search" oninput="renderCredentials()" placeholder="Search title, issuer, ID..." class="w-52 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs text-slate-900 focus:border-slate-500 focus:outline-none" />
@@ -505,7 +472,6 @@ CREATE POLICY "Faculty and CoE write access"
               </button>
             </div>
           </div>
-
           <div id="credentials-grid" class="grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-3"></div>
         </div>
       </div>
@@ -518,9 +484,31 @@ CREATE POLICY "Faculty and CoE write access"
   </footer>
 
   <script>
-    // -----------------------------------------------------------------------
-    // 1. VERIFIED CREDENTIALS DATA (11 CERTIFICATES - ON-DEMAND IN FOOTER)
-    // -----------------------------------------------------------------------
+    const STORAGE_KEY = 'htvas_r26_ds_config_v1';
+    const DEFAULT_SUPABASE_URL = 'https://olzzceayppfnugnpgwxv.supabase.co';
+    const DEFAULT_SUPABASE_KEY = ''; // Paste your Publishable (sb_publishable_...) or legacy anon key if you want automatic Tier 1 for all visitors
+
+    function loadSavedDataSourceConfig() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return { fetchMode: 'hybrid', supabaseUrl: DEFAULT_SUPABASE_URL, supabaseAnonKey: DEFAULT_SUPABASE_KEY };
+        const parsed = JSON.parse(raw);
+        return {
+          fetchMode: parsed.fetchMode || 'hybrid',
+          supabaseUrl: (parsed.supabaseUrl || DEFAULT_SUPABASE_URL).trim(),
+          supabaseAnonKey: (parsed.supabaseAnonKey || DEFAULT_SUPABASE_KEY).trim()
+        };
+      } catch {
+        return { fetchMode: 'hybrid', supabaseUrl: DEFAULT_SUPABASE_URL, supabaseAnonKey: DEFAULT_SUPABASE_KEY };
+      }
+    }
+
+    function persistDataSourceConfig(cfg) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(cfg));
+      } catch { /* ignore storage quota errors */ }
+    }
+
     const CREDENTIALS = [
       { title: '5G Mobile Networks Specialization', issuer: 'LearnQuest', date: 'Nov 26, 2026', id: 'JL36LWC90HVL', type: 'specialization', domain: '5G & Smart Grid' },
       { title: 'IBM AI Developer Professional Certificate', issuer: 'IBM Skills Network', date: 'Jun 29, 2026', id: 'E06UAT9KFM8S', type: 'professional-cert', domain: 'AI & ML' },
@@ -537,8 +525,32 @@ CREATE POLICY "Faculty and CoE write access"
 
     function buildVerifyHref(cred) {
       const base = 'https://coursera.org/verify/';
-      if (cred.type === 'course') return base + cred.id;
-      return base + cred.type + '/' + cred.id;
+      return cred.type === 'course' ? base + cred.id : base + cred.type + '/' + cred.id;
+    }
+
+    function renderCredentials() {
+      const grid = document.getElementById('credentials-grid');
+      if (!grid) return;
+      const q = (document.getElementById('cred-search')?.value || '').trim().toLowerCase();
+      const dom = document.getElementById('cred-domain')?.value || 'ALL';
+      const filtered = CREDENTIALS.filter(c => {
+        const matchDom = dom === 'ALL' || c.domain === dom;
+        const matchQ = !q || [c.title, c.issuer, c.id, c.domain].some(v => v.toLowerCase().includes(q));
+        return matchDom && matchQ;
+      });
+      grid.innerHTML = filtered.map(c => `
+        <div class="rounded-xl border border-slate-200 bg-slate-50/50 p-3.5 text-xs space-y-1.5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="rounded border border-slate-200 bg-white px-2 py-0.5 text-[10px] font-semibold text-slate-600">${c.domain}</span>
+            <span class="text-[10px] text-slate-500">${c.date}</span>
+          </div>
+          <div class="font-bold text-slate-900">${c.title}</div>
+          <div class="text-[11px] text-slate-600">${c.issuer} • <span class="font-mono">${c.id}</span></div>
+          <div class="pt-1">
+            <a href="${buildVerifyHref(c)}" target="_blank" rel="noopener noreferrer" class="text-[11px] font-semibold text-emerald-700 hover:underline">Verify Credential ↗</a>
+          </div>
+        </div>
+      `).join('');
     }
 
     function toggleCredentialsPanel() {
@@ -559,82 +571,13 @@ CREATE POLICY "Faculty and CoE write access"
       }
     }
 
-    // -----------------------------------------------------------------------
-    // 2. ERP STATE (4 ROLES + MODULES)
-    // -----------------------------------------------------------------------
     const SCHOOLS = [
-      {
-        id: 'ai-cs',
-        name: 'School of Artificial Intelligence & Computer Engineering',
-        category: 'Technical & Engineering',
-        badge: 'Technical',
-        programs: ['B.Tech CSE (AI & ML)', 'M.Tech Generative AI & Distributed Systems'],
-        courses: [
-          'R26-CS301 Generative AI & LLM Engineering',
-          'R26-CS302 Full-Stack Cloud Systems (JS & Java Spring)',
-          'R26-CS303 Zero-Trust Cybersecurity & Web Crypto'
-        ]
-      },
-      {
-        id: 'ee-5g',
-        name: 'School of Electrical, 5G & Smart Grid Engineering',
-        category: 'Technical & Engineering',
-        badge: 'Technical',
-        programs: ['B.Tech EEE (Smart Grid & IoT)', 'M.Tech 5G Wireless & Power Systems'],
-        courses: [
-          'R26-EE301 Smart Grid Technologies with Cloud Computing',
-          'R26-EE302 5G Mobile Networks & Architecture',
-          'R26-EE303 Fuzzy Logic Load Frequency Control'
-        ]
-      },
-      {
-        id: 'vedic-phil',
-        name: 'School of Vedic, Philosophical & Classical Studies',
-        category: 'Vedic & Classical Studies',
-        badge: 'Vedic & Heritage • BHU & Nalanda',
-        programs: ['B.A. / M.A. Vedic Studies & Darshana', 'Integrated Diploma in Buddhist & Nalanda Studies'],
-        courses: [
-          'R26-VS101 Rigvedic & Upanishadic Philosophy',
-          'R26-VS102 Nyaya-Vaisheshika Logic & Epistemology',
-          'R26-VS103 Nalanda Tradition & Comparative Indian Philosophy'
-        ]
-      },
-      {
-        id: 'vedic-math',
-        name: 'School of Vedic Mathematics, Astronomy & Jyotirvigyan',
-        category: 'Vedic & Classical Studies',
-        badge: 'Vedic & Applied Sciences',
-        programs: ['B.Sc. (Hons.) Mathematical Sciences & IKS', 'M.Sc. Siddhantic Astronomy'],
-        courses: [
-          'R26-VM201 Vedic Mathematics & High-Speed Mental Algorithms',
-          'R26-VM202 Surya Siddhanta & Archaeo-Astronomy',
-          'R26-VM203 Indian Architecture (Vastu Shastra) & Spatial Geometry'
-        ]
-      },
-      {
-        id: 'applied-sci',
-        name: 'School of Applied Sciences & Ayurveda Biology',
-        category: 'Applied Sciences',
-        badge: 'Applied Sciences',
-        programs: ['B.Sc. Applied Physics & Sustainable Energy', 'M.Sc. Computational Biology & Ayurvedic Sciences'],
-        courses: [
-          'R26-AS201 Principles of Ayurveda & Medicinal Botany',
-          'R26-AS202 Yoga Psychology & Bio-Energy Systems',
-          'R26-AS203 Quantum Mechanics & Renewable Energy Materials'
-        ]
-      },
-      {
-        id: 'linguistics',
-        name: 'School of Linguistics, Sanskrit & Computational Philology',
-        category: 'Linguistics & Heritage',
-        badge: 'Linguistics & Heritage',
-        programs: ['B.A. / M.A. Sanskrit & Classical Languages', 'Certificate in Paninian Grammar & NLP'],
-        courses: [
-          'R26-LG101 Paninian Ashtadhyayi & Formal Linguistics',
-          'R26-LG102 Pali, Prakrit & Classical Manuscriptology',
-          'R26-LG103 Computational Linguistics & Indic Language NLP (Sanskrit, Hindi, Telugu, Tamil, Marathi, Punjabi, Urdu)'
-        ]
-      }
+      { id: 'ai-cs', name: 'School of Artificial Intelligence & Computer Engineering', category: 'Technical & Engineering', badge: 'Technical', programs: ['B.Tech CSE (AI & ML)', 'M.Tech Generative AI & Distributed Systems'], courses: ['R26-CS301 Generative AI & LLM Engineering', 'R26-CS302 Full-Stack Cloud Systems', 'R26-CS303 Zero-Trust Cybersecurity'] },
+      { id: 'ee-5g', name: 'School of Electrical, 5G & Smart Grid Engineering', category: 'Technical & Engineering', badge: 'Technical', programs: ['B.Tech EEE (Smart Grid & IoT)', 'M.Tech 5G Wireless & Power Systems'], courses: ['R26-EE301 Smart Grid Technologies', 'R26-EE302 5G Mobile Networks', 'R26-EE303 Fuzzy Logic Control'] },
+      { id: 'vedic-phil', name: 'School of Vedic, Philosophical & Classical Studies', category: 'Vedic & Classical Studies', badge: 'Vedic & Heritage', programs: ['B.A. / M.A. Vedic Studies & Darshana'], courses: ['R26-VS101 Rigvedic Philosophy', 'R26-VS102 Nyaya-Vaisheshika Logic'] },
+      { id: 'vedic-math', name: 'School of Vedic Mathematics, Astronomy & Jyotirvigyan', category: 'Vedic & Classical Studies', badge: 'Vedic & Applied Sciences', programs: ['B.Sc. Mathematical Sciences & IKS'], courses: ['R26-VM201 Vedic Mathematics', 'R26-VM202 Surya Siddhanta'] },
+      { id: 'applied-sci', name: 'School of Applied Sciences & Ayurveda Biology', category: 'Applied Sciences', badge: 'Applied Sciences', programs: ['B.Sc. Applied Physics', 'M.Sc. Computational Biology'], courses: ['R26-AS201 Principles of Ayurveda', 'R26-AS203 Quantum Mechanics'] },
+      { id: 'linguistics', name: 'School of Linguistics, Sanskrit & Computational Philology', category: 'Linguistics & Heritage', badge: 'Linguistics & Heritage', programs: ['B.A. / M.A. Sanskrit'], courses: ['R26-LG101 Paninian Ashtadhyayi', 'R26-LG103 Indic Language NLP'] }
     ];
 
     const ROLE_META = {
@@ -644,6 +587,7 @@ CREATE POLICY "Faculty and CoE write access"
       placement: { label: 'Placement Cell', scope: 'WRITE:ELIGIBILITY / DRIVES', canMutate: true }
     };
 
+    const savedCfg = loadSavedDataSourceConfig();
     const appState = {
       erpRole: 'student',
       erpTab: 'admissions',
@@ -651,9 +595,9 @@ CREATE POLICY "Faculty and CoE write access"
       librarySchoolFilter: 'ALL',
       minCgpaCutoff: 7.5,
       revealPlaintext: false,
-      fetchMode: 'hybrid',
-      supabaseUrl: '',
-      supabaseAnonKey: '',
+      fetchMode: savedCfg.fetchMode,
+      supabaseUrl: savedCfg.supabaseUrl,
+      supabaseAnonKey: savedCfg.supabaseAnonKey,
       moduleCache: {},
       lastTelemetry: { source: 'FALLBACK: Local Demo', tier: 'fallback', latencyMs: 0, endpoint: 'embedded' },
       admissions: [
@@ -675,23 +619,8 @@ CREATE POLICY "Faculty and CoE write access"
       ],
       library: [
         { schoolId: 'ai-cs', code: 'R26-CS301', title: 'Generative AI & LLM Engineering', type: 'Syllabus', status: 'Available' },
-        { schoolId: 'ai-cs', code: 'R26-CS302', title: 'Full-Stack Cloud Systems (JS & Java Spring)', type: 'Lab Manual', status: 'Signed URL Ready' },
-        { schoolId: 'ai-cs', code: 'R26-CS303', title: 'Zero-Trust Cybersecurity & Web Crypto', type: 'Library', status: '5/6 Copies' },
         { schoolId: 'ee-5g', code: 'R26-EE301', title: 'Smart Grid Technologies with Cloud Computing', type: 'Syllabus', status: 'Available' },
-        { schoolId: 'ee-5g', code: 'R26-EE302', title: '5G Mobile Networks & Architecture', type: 'Lab Manual', status: 'Signed URL Ready' },
-        { schoolId: 'ee-5g', code: 'R26-EE303', title: 'Fuzzy Logic Load Frequency Control', type: 'Library', status: '3/5 Copies' },
-        { schoolId: 'vedic-phil', code: 'R26-VS101', title: 'Rigvedic & Upanishadic Philosophy', type: 'Syllabus', status: 'Available' },
-        { schoolId: 'vedic-phil', code: 'R26-VS102', title: 'Nyaya-Vaisheshika Logic & Epistemology', type: 'Library', status: '4/5 Copies' },
-        { schoolId: 'vedic-phil', code: 'R26-VS103', title: 'Nalanda Tradition & Comparative Indian Philosophy', type: 'Archive', status: 'Available' },
-        { schoolId: 'vedic-math', code: 'R26-VM201', title: 'Vedic Mathematics & High-Speed Mental Algorithms', type: 'Syllabus', status: 'Available' },
-        { schoolId: 'vedic-math', code: 'R26-VM202', title: 'Surya Siddhanta & Archaeo-Astronomy', type: 'Library', status: '2/3 Copies' },
-        { schoolId: 'vedic-math', code: 'R26-VM203', title: 'Indian Architecture (Vastu Shastra) & Spatial Geometry', type: 'Lab Manual', status: 'Signed URL Ready' },
-        { schoolId: 'applied-sci', code: 'R26-AS201', title: 'Principles of Ayurveda & Medicinal Botany', type: 'Syllabus', status: 'Available' },
-        { schoolId: 'applied-sci', code: 'R26-AS202', title: 'Yoga Psychology & Bio-Energy Systems', type: 'Library', status: '6/6 Copies' },
-        { schoolId: 'applied-sci', code: 'R26-AS203', title: 'Quantum Mechanics & Renewable Energy Materials', type: 'Lab Manual', status: 'Signed URL Ready' },
-        { schoolId: 'linguistics', code: 'R26-LG101', title: 'Paninian Ashtadhyayi & Formal Linguistics', type: 'Syllabus', status: 'Available' },
-        { schoolId: 'linguistics', code: 'R26-LG102', title: 'Pali, Prakrit & Classical Manuscriptology', type: 'Archive', status: 'Available' },
-        { schoolId: 'linguistics', code: 'R26-LG103', title: 'Computational Linguistics & Indic Language NLP', type: 'Lab Manual', status: 'Signed URL Ready' }
+        { schoolId: 'vedic-phil', code: 'R26-VS101', title: 'Rigvedic & Upanishadic Philosophy', type: 'Syllabus', status: 'Available' }
       ],
       studentsPlacement: [
         { roll: '26R26CS041', name: 'Rohan Verma', dept: 'CSE', cgpa: 8.94, arrears: 0 },
@@ -750,18 +679,12 @@ CREATE POLICY "Faculty and CoE write access"
     }
 
     function copyText(text) {
-      const ta = document.createElement('textarea');
-      ta.value = text;
-      document.body.appendChild(ta);
-      ta.select();
-      document.execCommand('copy');
-      document.body.removeChild(ta);
-      showToast(`Copied: ${text}`);
+      if (navigator.clipboard?.writeText) {
+        navigator.clipboard.writeText(text).catch(() => {});
+      }
+      showToast('Copied to clipboard');
     }
 
-    // -----------------------------------------------------------------------
-    // 3.5 SCHOOLS & DEPARTMENTS RENDERING
-    // -----------------------------------------------------------------------
     function setSchoolFilter(cat) {
       appState.schoolCategory = cat;
       document.querySelectorAll('.school-cat-btn').forEach(btn => {
@@ -792,45 +715,26 @@ CREATE POLICY "Faculty and CoE write access"
       const list = appState.schoolCategory === 'ALL'
         ? SCHOOLS
         : SCHOOLS.filter(s => s.category === appState.schoolCategory);
-
       grid.innerHTML = list.map(s => `
-        <article
-          onclick="openSchoolSyllabus('${s.id}')"
-          role="button"
-          tabindex="0"
-          onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openSchoolSyllabus('${s.id}');}"
-          class="group flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-5 transition-colors hover:border-slate-400 hover:bg-slate-50/40 cursor-pointer"
-        >
+        <article onclick="openSchoolSyllabus('${s.id}')" class="group flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-5 transition-colors hover:border-slate-400 hover:bg-slate-50/40 cursor-pointer">
           <div class="space-y-3">
             <div class="ui-sans flex items-center justify-between gap-2">
               <span class="rounded-md border border-slate-200 bg-slate-50 px-2 py-0.5 text-[10px] font-semibold text-slate-700">${s.badge}</span>
               <span class="text-[11px] font-medium text-slate-400 group-hover:text-slate-700">Syllabus →</span>
             </div>
             <h3 class="text-base font-bold leading-snug text-slate-900">${s.name}</h3>
-            <div class="ui-sans space-y-1">
-              <div class="text-[10px] font-semibold uppercase tracking-wide text-slate-500">Programs Offered</div>
-              <ul class="space-y-1 text-xs text-slate-700">
-                ${s.programs.map(p => `<li class="flex items-start gap-1.5"><span class="text-slate-400">•</span><span>${p}</span></li>`).join('')}
-              </ul>
-            </div>
-            <div class="ui-sans space-y-1 pt-1 border-t border-slate-100">
-              <div class="text-[10px] font-semibold uppercase tracking-wide text-slate-500">Flagship R26 Courses</div>
-              <ul class="space-y-1 text-[11px] text-slate-600">
-                ${s.courses.map(c => `<li class="leading-snug">${c}</li>`).join('')}
-              </ul>
-            </div>
+            <ul class="ui-sans space-y-1 text-xs text-slate-700">
+              ${s.programs.map(p => `<li>• ${p}</li>`).join('')}
+            </ul>
           </div>
           <div class="ui-sans mt-4 pt-3 border-t border-slate-200 flex items-center justify-between text-xs font-semibold text-slate-900">
             <span>View in Syllabus &amp; Library</span>
-            <span class="transition-transform group-hover:translate-x-0.5">↗</span>
+            <span>↗</span>
           </div>
         </article>
       `).join('');
     }
 
-    // -----------------------------------------------------------------------
-    // 4. ERP ROLE & MODULE RENDERING
-    // -----------------------------------------------------------------------
     function setErpRole(role) {
       appState.erpRole = role;
       addAudit(`Switched ERP RBAC context to ${ROLE_META[role].label}`, 'info');
@@ -845,22 +749,17 @@ CREATE POLICY "Faculty and CoE write access"
     }
 
     function refetchActiveTab() {
-      const mod = appState.erpTab === 'library' ? 'library' : appState.erpTab;
+      const mod = appState.erpTab;
       delete appState.moduleCache[mod];
       fetchModuleData(mod, true).then(() => renderErpPanel());
     }
 
-    // -----------------------------------------------------------------------
-    // 4.5 HYBRID ON-DEMAND DATA FETCHING (SUPABASE -> JSON -> LOCAL FALLBACK)
-    // -----------------------------------------------------------------------
     const MODULE_ENDPOINTS = {
-      schools: { supabase: '/rest/v1/schools?select=*', json: './data/schools.json' },
-      syllabus: { supabase: '/rest/v1/syllabus_units?select=*', json: './data/syllabus.json' },
-      library: { supabase: '/rest/v1/library_resources?select=*', json: './data/library.json' },
-      placements: { supabase: '/rest/v1/placement_records?select=*', json: './data/placements.json' },
-      admissions: { supabase: null, json: './data/admissions.json' },
+      admissions: { supabase: '/rest/v1/admissions?select=*', json: './data/admissions.json' },
       attendance: { supabase: null, json: './data/attendance.json' },
-      results: { supabase: null, json: './data/results.json' }
+      results: { supabase: null, json: './data/results.json' },
+      library: { supabase: '/rest/v1/library_resources?select=*', json: './data/library.json' },
+      placements: { supabase: null, json: './data/placements.json' }
     };
 
     function updateTelemetryUI(source, tier, latencyMs, endpoint) {
@@ -885,14 +784,7 @@ CREATE POLICY "Faculty and CoE write access"
     function renderLoadingSkeleton() {
       const panel = document.getElementById('erp-panel');
       if (!panel) return;
-      panel.innerHTML = `
-        <div class="animate-pulse space-y-3 py-2">
-          <div class="h-4 w-48 rounded bg-slate-200"></div>
-          <div class="h-10 w-full rounded-xl bg-slate-100"></div>
-          <div class="h-10 w-full rounded-xl bg-slate-100"></div>
-          <div class="h-10 w-5/6 rounded-xl bg-slate-100"></div>
-        </div>
-      `;
+      panel.innerHTML = `<div class="animate-pulse space-y-3 py-2"><div class="h-4 w-48 rounded bg-slate-200"></div><div class="h-10 w-full rounded-xl bg-slate-100"></div></div>`;
     }
 
     function applyFetchedPayload(moduleName, data) {
@@ -936,7 +828,10 @@ CREATE POLICY "Faculty and CoE write access"
             addAudit(`FETCH [${moduleName}] via LIVE Supabase REST (${ms} ms)`, 'info');
             return;
           }
-        } catch (err) { /* fall through to Tier 2 */ }
+          addAudit(`Supabase [${moduleName}] returned HTTP ${res.status}; falling back`, 'warn');
+        } catch {
+          addAudit(`Supabase [${moduleName}] unreachable; falling back`, 'warn');
+        }
       }
 
       // Tier 2: Static Repo JSON (./data/*.json)
@@ -953,10 +848,10 @@ CREATE POLICY "Faculty and CoE write access"
             addAudit(`FETCH [${moduleName}] via Static JSON ${ep.json} (${ms} ms)`, 'info');
             return;
           }
-        } catch (err) { /* fall through to Tier 3 */ }
+        } catch { /* fall through to Tier 3 */ }
       }
 
-      // Tier 3: Embedded / localStorage Fallback
+      // Tier 3: Embedded Fallback
       await new Promise(r => setTimeout(r, 120));
       const ms = Math.max(1, Math.round(performance.now() - t0));
       const meta = { source: 'FALLBACK: Local Demo', tier: 'fallback', endpoint: 'embedded-memory' };
@@ -970,7 +865,7 @@ CREATE POLICY "Faculty and CoE write access"
       document.querySelectorAll('input[name="fetch-mode"]').forEach(r => {
         r.checked = r.value === appState.fetchMode;
       });
-      document.getElementById('ds-sb-url').value = appState.supabaseUrl || '';
+      document.getElementById('ds-sb-url').value = appState.supabaseUrl || DEFAULT_SUPABASE_URL;
       document.getElementById('ds-sb-key').value = appState.supabaseAnonKey || '';
       m.classList.remove('hidden');
       m.classList.add('flex');
@@ -987,10 +882,26 @@ CREATE POLICY "Faculty and CoE write access"
       appState.fetchMode = selected ? selected.value : 'hybrid';
       appState.supabaseUrl = document.getElementById('ds-sb-url').value.trim();
       appState.supabaseAnonKey = document.getElementById('ds-sb-key').value.trim();
+      persistDataSourceConfig({
+        fetchMode: appState.fetchMode,
+        supabaseUrl: appState.supabaseUrl,
+        supabaseAnonKey: appState.supabaseAnonKey
+      });
       appState.moduleCache = {};
       closeDataSourceModal();
-      showToast(`Data source set to ${appState.fetchMode.toUpperCase()}`);
-      addAudit(`DATA_SOURCE_MODE changed to ${appState.fetchMode.toUpperCase()}`, 'info');
+      showToast(`Saved ${appState.fetchMode.toUpperCase()} config`);
+      addAudit(`DATA_SOURCE_MODE persisted as ${appState.fetchMode.toUpperCase()}`, 'info');
+      fetchModuleData(appState.erpTab, true).then(() => renderErpPanel());
+    }
+
+    function clearSavedDataSourceConfig() {
+      try { localStorage.removeItem(STORAGE_KEY); } catch {}
+      appState.fetchMode = 'hybrid';
+      appState.supabaseUrl = DEFAULT_SUPABASE_URL;
+      appState.supabaseAnonKey = DEFAULT_SUPABASE_KEY;
+      appState.moduleCache = {};
+      closeDataSourceModal();
+      showToast('Cleared saved data source config');
       fetchModuleData(appState.erpTab, true).then(() => renderErpPanel());
     }
 
@@ -1007,32 +918,6 @@ CREATE POLICY "Faculty and CoE write access"
       document.getElementById('erp-role-badge').textContent = `Active: ${meta.label} • ${meta.scope}`;
     }
 
-    function advanceAdmission(idx) {
-      if (!ROLE_META[appState.erpRole].canMutate) {
-        addAudit('Blocked admission mutation (Student read-only RBAC)', 'warn');
-        showToast('Switch to Admin / CoE to verify admissions');
-        return;
-      }
-      const cycle = ['Applied', 'Verified', 'Seat Allotted'];
-      const cur = appState.admissions[idx];
-      cur.status = cycle[(cycle.indexOf(cur.status) + 1) % cycle.length];
-      addAudit(`Admission ${cur.id} set to ${cur.status}`, 'info');
-      renderErpPanel();
-    }
-
-    function markAttendance(idx, present) {
-      if (!ROLE_META[appState.erpRole].canMutate) {
-        addAudit('Blocked attendance update (Student read-only RBAC)', 'warn');
-        showToast('Switch to Faculty / Staff or Admin to mark attendance');
-        return;
-      }
-      const row = appState.attendance[idx];
-      row.total += 1;
-      if (present) row.attended += 1;
-      addAudit(`Attendance logged for ${row.code} (${present ? 'Present' : 'Absent'})`, 'info');
-      renderErpPanel();
-    }
-
     function gradePoint(marks) {
       if (marks >= 90) return 10;
       if (marks >= 80) return 9;
@@ -1041,212 +926,47 @@ CREATE POLICY "Faculty and CoE write access"
       return 6;
     }
 
-    function updateMarks(idx, val) {
-      if (!ROLE_META[appState.erpRole].canMutate) {
-        addAudit('Blocked marks edit (Student read-only RBAC)', 'warn');
-        showToast('Switch to Faculty or Admin / CoE to edit marks');
-        return;
-      }
-      const n = Math.max(0, Math.min(100, Number(val) || 0));
-      appState.results[idx].marks = n;
-      addAudit(`Updated ${appState.results[idx].code} marks to ${n}`, 'info');
-      renderErpPanel();
-    }
-
     function renderErpPanel() {
       const panel = document.getElementById('erp-panel');
-      const canMutate = ROLE_META[appState.erpRole].canMutate;
-
       if (appState.erpTab === 'admissions') {
-        panel.innerHTML = `
-          <div class="ui-sans space-y-3">
-            <div class="flex items-center justify-between">
-              <h3 class="text-sm font-bold text-slate-900">R26 Admissions Pipeline</h3>
-              <span class="text-xs text-slate-500">${canMutate ? 'Click status to advance' : 'Read-only preview'}</span>
-            </div>
-            <div class="overflow-x-auto rounded-xl border border-slate-200">
-              <table class="w-full text-left text-xs">
-                <thead class="border-b border-slate-200 bg-slate-50 text-slate-600">
-                  <tr><th class="px-4 py-2.5">App ID</th><th class="px-4 py-2.5">Applicant</th><th class="px-4 py-2.5">Program</th><th class="px-4 py-2.5">Score</th><th class="px-4 py-2.5">Status</th></tr>
-                </thead>
-                <tbody class="divide-y divide-slate-100">
-                  ${appState.admissions.map((a, i) => `
-                    <tr>
-                      <td class="px-4 py-2.5 font-mono font-semibold">${a.id}</td>
-                      <td class="px-4 py-2.5 font-medium text-slate-900">${a.name}</td>
-                      <td class="px-4 py-2.5 text-slate-600">${a.branch}</td>
-                      <td class="px-4 py-2.5">${a.score}%</td>
-                      <td class="px-4 py-2.5">
-                        <button type="button" onclick="advanceAdmission(${i})" class="rounded-md border border-slate-300 bg-white px-2.5 py-1 text-[11px] font-semibold text-slate-800 hover:bg-slate-50">${a.status}</button>
-                      </td>
-                    </tr>
-                  `).join('')}
-                </tbody>
-              </table>
-            </div>
-          </div>
-        `;
+        panel.innerHTML = `<div class="ui-sans overflow-x-auto rounded-xl border border-slate-200"><table class="w-full text-left text-xs"><thead class="border-b border-slate-200 bg-slate-50 text-slate-600"><tr><th class="px-4 py-2.5">App ID</th><th class="px-4 py-2.5">Applicant</th><th class="px-4 py-2.5">Program</th><th class="px-4 py-2.5">Score</th><th class="px-4 py-2.5">Status</th></tr></thead><tbody class="divide-y divide-slate-100">${appState.admissions.map(a => `<tr><td class="px-4 py-2.5 font-mono font-semibold">${a.id}</td><td class="px-4 py-2.5">${a.name}</td><td class="px-4 py-2.5 text-slate-600">${a.branch}</td><td class="px-4 py-2.5">${a.score}%</td><td class="px-4 py-2.5">${a.status}</td></tr>`).join('')}</tbody></table></div>`;
         return;
       }
-
       if (appState.erpTab === 'attendance') {
-        panel.innerHTML = `
-          <div class="ui-sans space-y-3">
-            <h3 class="text-sm font-bold text-slate-900">Course Attendance Ledger (75% R26 Threshold)</h3>
-            <div class="grid grid-cols-1 gap-3 md:grid-cols-2">
-              ${appState.attendance.map((c, i) => {
-                const pct = ((c.attended / c.total) * 100).toFixed(1);
-                const low = pct < 75;
-                return `
-                  <div class="rounded-xl border border-slate-200 p-4 flex items-center justify-between gap-3">
-                    <div>
-                      <div class="text-xs font-bold text-slate-900">${c.code} • ${c.name}</div>
-                      <div class="mt-1 text-[11px] ${low ? 'text-amber-700 font-semibold' : 'text-emerald-700'}">${c.attended}/${c.total} classes (${pct}%)</div>
-                    </div>
-                    <div class="flex gap-1.5">
-                      <button type="button" onclick="markAttendance(${i}, true)" class="rounded-lg border border-slate-300 bg-white px-2.5 py-1 text-[11px] font-semibold hover:bg-slate-50">+P</button>
-                      <button type="button" onclick="markAttendance(${i}, false)" class="rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1 text-[11px] font-semibold text-slate-600 hover:bg-slate-100">+A</button>
-                    </div>
-                  </div>
-                `;
-              }).join('')}
-            </div>
-          </div>
-        `;
+        panel.innerHTML = `<div class="ui-sans grid grid-cols-1 gap-3 md:grid-cols-2">${appState.attendance.map(c => `<div class="rounded-xl border border-slate-200 p-4"><div class="text-xs font-bold">${c.code} • ${c.name}</div><div class="mt-1 text-[11px] text-slate-600">${c.attended}/${c.total} classes (${((c.attended / c.total) * 100).toFixed(1)}%)</div></div>`).join('')}</div>`;
         return;
       }
-
       if (appState.erpTab === 'results') {
-        const totalCredits = appState.results.reduce((s, r) => s + r.credits, 0);
-        const weighted = appState.results.reduce((s, r) => s + r.credits * gradePoint(r.marks), 0);
-        const sgpa = (weighted / totalCredits).toFixed(2);
-        panel.innerHTML = `
-          <div class="ui-sans space-y-3">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <h3 class="text-sm font-bold text-slate-900">CoE Result &amp; SGPA Engine (10-Point Scale)</h3>
-              <div class="rounded-lg border border-slate-300 bg-slate-50 px-3 py-1 text-xs font-bold text-slate-900">Computed SGPA: ${sgpa}</div>
-            </div>
-            <div class="overflow-x-auto rounded-xl border border-slate-200">
-              <table class="w-full text-left text-xs">
-                <thead class="border-b border-slate-200 bg-slate-50 text-slate-600">
-                  <tr><th class="px-4 py-2.5">Code</th><th class="px-4 py-2.5">Subject</th><th class="px-4 py-2.5">Credits</th><th class="px-4 py-2.5">Marks</th><th class="px-4 py-2.5">GP</th></tr>
-                </thead>
-                <tbody class="divide-y divide-slate-100">
-                  ${appState.results.map((r, i) => `
-                    <tr>
-                      <td class="px-4 py-2.5 font-mono font-semibold">${r.code}</td>
-                      <td class="px-4 py-2.5 text-slate-900">${r.subject}</td>
-                      <td class="px-4 py-2.5">${r.credits}</td>
-                      <td class="px-4 py-2.5">
-                        <input type="number" min="0" max="100" value="${r.marks}" onchange="updateMarks(${i}, this.value)" class="w-20 rounded border border-slate-300 px-2 py-1 text-xs" />
-                      </td>
-                      <td class="px-4 py-2.5 font-bold">${gradePoint(r.marks)}</td>
-                    </tr>
-                  `).join('')}
-                </tbody>
-              </table>
-            </div>
-          </div>
-        `;
+        const sgpa = (appState.results.reduce((s, r) => s + r.credits * gradePoint(r.marks), 0) / appState.results.reduce((s, r) => s + r.credits, 0)).toFixed(2);
+        panel.innerHTML = `<div class="ui-sans space-y-3"><div class="text-xs font-bold">Computed SGPA: ${sgpa}</div><div class="overflow-x-auto rounded-xl border border-slate-200"><table class="w-full text-left text-xs"><thead class="border-b border-slate-200 bg-slate-50"><tr><th class="px-4 py-2">Code</th><th class="px-4 py-2">Subject</th><th class="px-4 py-2">Marks</th><th class="px-4 py-2">GP</th></tr></thead><tbody class="divide-y divide-slate-100">${appState.results.map(r => `<tr><td class="px-4 py-2 font-mono">${r.code}</td><td class="px-4 py-2">${r.subject}</td><td class="px-4 py-2">${r.marks}</td><td class="px-4 py-2 font-bold">${gradePoint(r.marks)}</td></tr>`).join('')}</tbody></table></div></div>`;
         return;
       }
-
       if (appState.erpTab === 'library') {
-        const activeFilter = appState.librarySchoolFilter || 'ALL';
-        const items = activeFilter === 'ALL'
-          ? appState.library
-          : appState.library.filter(item => item.schoolId === activeFilter);
-        panel.innerHTML = `
-          <div class="ui-sans space-y-4">
-            <div class="flex flex-wrap items-center justify-between gap-3">
-              <h3 class="text-sm font-bold text-slate-900">Syllabus &amp; Digital Library (${items.length} Resources)</h3>
-              <select onchange="appState.librarySchoolFilter=this.value; renderErpPanel();" class="rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-medium text-slate-800 focus:border-slate-500 focus:outline-none">
-                <option value="ALL" ${activeFilter === 'ALL' ? 'selected' : ''}>All 6 Schools</option>
-                ${SCHOOLS.map(s => `<option value="${s.id}" ${activeFilter === s.id ? 'selected' : ''}>${s.name}</option>`).join('')}
-              </select>
-            </div>
-            <div class="grid grid-cols-1 gap-3 md:grid-cols-3">
-              ${items.map(item => `
-                <div class="rounded-xl border border-slate-200 p-4 space-y-2">
-                  <div class="text-[10px] font-semibold uppercase tracking-wide text-slate-500">${item.type} • ${item.code}</div>
-                  <div class="text-xs font-bold text-slate-900">${item.title}</div>
-                  <div class="flex items-center justify-between pt-2 text-[11px] text-slate-600">
-                    <span>${item.status}</span>
-                    <button type="button" onclick="addAudit('Issued signed access for ${item.code}', 'info'); showToast('Signed access logged')" class="font-semibold text-slate-900 underline">Open</button>
-                  </div>
-                </div>
-              `).join('')}
-            </div>
-          </div>
-        `;
+        const items = appState.librarySchoolFilter === 'ALL' ? appState.library : appState.library.filter(i => i.schoolId === appState.librarySchoolFilter);
+        panel.innerHTML = `<div class="ui-sans grid grid-cols-1 gap-3 md:grid-cols-3">${items.map(i => `<div class="rounded-xl border border-slate-200 p-4"><div class="text-[10px] font-semibold text-slate-500">${i.type} • ${i.code}</div><div class="text-xs font-bold text-slate-900 mt-1">${i.title}</div></div>`).join('')}</div>`;
         return;
       }
-
-      // Placement Eligibility Filter
-      panel.innerHTML = `
-        <div class="ui-sans space-y-3">
-          <div class="flex flex-wrap items-center justify-between gap-3">
-            <h3 class="text-sm font-bold text-slate-900">Placement Cell Eligibility Filter</h3>
-            <label class="flex items-center gap-2 text-xs font-medium text-slate-700">
-              <span>Min CGPA Cutoff:</span>
-              <input type="number" step="0.1" min="5" max="10" value="${appState.minCgpaCutoff}" onchange="appState.minCgpaCutoff=parseFloat(this.value)||7.5; addAudit('Updated placement CGPA cutoff to '+appState.minCgpaCutoff,'info'); renderErpPanel();" class="w-20 rounded border border-slate-300 px-2 py-1 text-xs" />
-            </label>
-          </div>
-          <div class="overflow-x-auto rounded-xl border border-slate-200">
-            <table class="w-full text-left text-xs">
-              <thead class="border-b border-slate-200 bg-slate-50 text-slate-600">
-                <tr><th class="px-4 py-2.5">Roll No</th><th class="px-4 py-2.5">Student</th><th class="px-4 py-2.5">Dept</th><th class="px-4 py-2.5">CGPA</th><th class="px-4 py-2.5">Arrears</th><th class="px-4 py-2.5">Status</th></tr>
-              </thead>
-              <tbody class="divide-y divide-slate-100">
-                ${appState.studentsPlacement.map(s => {
-                  const eligible = s.cgpa >= appState.minCgpaCutoff && s.arrears === 0;
-                  return `
-                    <tr>
-                      <td class="px-4 py-2.5 font-mono font-semibold">${s.roll}</td>
-                      <td class="px-4 py-2.5 font-medium text-slate-900">${s.name}</td>
-                      <td class="px-4 py-2.5">${s.dept}</td>
-                      <td class="px-4 py-2.5">${s.cgpa.toFixed(2)}</td>
-                      <td class="px-4 py-2.5">${s.arrears}</td>
-                      <td class="px-4 py-2.5">
-                        <span class="rounded-md border px-2 py-0.5 text-[11px] font-semibold ${eligible ? 'border-emerald-200 bg-emerald-50 text-emerald-800' : 'border-slate-200 bg-slate-100 text-slate-600'}">
-                          ${eligible ? 'Eligible' : 'Hold'}
-                        </span>
-                      </td>
-                    </tr>
-                  `;
-                }).join('')}
-              </tbody>
-            </table>
-          </div>
-        </div>
-      `;
+      panel.innerHTML = `<div class="ui-sans overflow-x-auto rounded-xl border border-slate-200"><table class="w-full text-left text-xs"><thead class="border-b border-slate-200 bg-slate-50"><tr><th class="px-4 py-2">Roll</th><th class="px-4 py-2">Name</th><th class="px-4 py-2">CGPA</th><th class="px-4 py-2">Status</th></tr></thead><tbody class="divide-y divide-slate-100">${appState.studentsPlacement.map(s => `<tr><td class="px-4 py-2 font-mono">${s.roll}</td><td class="px-4 py-2">${s.name}</td><td class="px-4 py-2">${s.cgpa.toFixed(2)}</td><td class="px-4 py-2">${s.cgpa >= appState.minCgpaCutoff && s.arrears === 0 ? 'Eligible' : 'Hold'}</td></tr>`).join('')}</tbody></table></div>`;
     }
 
-    // -----------------------------------------------------------------------
-    // 5. WEB CRYPTO: HMAC-SHA256 BLIND INDEX + AES-256-GCM
-    // -----------------------------------------------------------------------
-    let hmacKeyHandle = null;
-    let aesKeyHandle = null;
-
+    let hmacKeyHandle = null, aesKeyHandle = null;
     const toHex = buf => [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, '0')).join('');
     const toB64 = buf => btoa(String.fromCharCode(...new Uint8Array(buf)));
     const encUtf8 = new TextEncoder();
 
     async function initCryptoKeys() {
-      const seed = encUtf8.encode('HTVAS-R26-DEMO-KEY-MATERIAL-2026');
-      const digest = await crypto.subtle.digest('SHA-256', seed);
+      const digest = await crypto.subtle.digest('SHA-256', encUtf8.encode('HTVAS-R26-DEMO-KEY-MATERIAL-2026'));
       hmacKeyHandle = await crypto.subtle.importKey('raw', digest, { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
       aesKeyHandle = await crypto.subtle.importKey('raw', digest, { name: 'AES-GCM' }, false, ['encrypt', 'decrypt']);
     }
 
-    async function computeBlindIndex(value) {
-      const sig = await crypto.subtle.sign('HMAC', hmacKeyHandle, encUtf8.encode(value.trim().toLowerCase()));
-      return toHex(sig);
+    async function computeBlindIndex(v) {
+      return toHex(await crypto.subtle.sign('HMAC', hmacKeyHandle, encUtf8.encode(v.trim().toLowerCase())));
     }
 
-    async function encryptField(value) {
+    async function encryptField(v) {
       const iv = crypto.getRandomValues(new Uint8Array(12));
-      const ct = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, aesKeyHandle, encUtf8.encode(value));
+      const ct = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, aesKeyHandle, encUtf8.encode(v));
       return { iv: toB64(iv), ct: toB64(ct) };
     }
 
@@ -1258,27 +978,16 @@ CREATE POLICY "Faculty and CoE write access"
       ];
       appState.cryptoRecords = [];
       for (const s of samples) {
-        const bidx = await computeBlindIndex(s.username);
-        const enc = await encryptField(s.username);
-        appState.cryptoRecords.push({ ...s, bidx, enc });
+        appState.cryptoRecords.push({ ...s, bidx: await computeBlindIndex(s.username), enc: await encryptField(s.username) });
       }
       renderCryptoRows();
     }
 
     function renderCryptoRows() {
-      const container = document.getElementById('crypto-rows');
-      container.innerHTML = appState.cryptoRecords.map(r => `
-        <div class="rounded-xl border border-slate-200 bg-slate-50/50 p-3.5 ui-sans text-xs space-y-1.5">
-          <div class="flex items-center justify-between">
-            <span class="font-bold text-slate-900">${appState.revealPlaintext ? r.username : '[ENCRYPTED RECORD]'}</span>
-            <span class="rounded border border-slate-200 bg-white px-2 py-0.5 text-[10px] font-semibold text-slate-600">${r.role}</span>
-          </div>
-          <div class="font-mono text-[11px] text-slate-600 break-all">
-            <span class="text-slate-400">HMAC-SHA256 bidx:</span> ${r.bidx.slice(0, 32)}…
-          </div>
-          <div class="font-mono text-[11px] text-slate-600 break-all">
-            <span class="text-slate-400">AES-256-GCM:</span> iv=${r.enc.iv} · ct=${r.enc.ct.slice(0, 28)}…
-          </div>
+      document.getElementById('crypto-rows').innerHTML = appState.cryptoRecords.map(r => `
+        <div class="rounded-xl border border-slate-200 bg-slate-50/50 p-3.5 ui-sans text-xs space-y-1">
+          <div class="flex items-center justify-between"><span class="font-bold text-slate-900">${appState.revealPlaintext ? r.username : '[ENCRYPTED RECORD]'}</span><span class="text-[10px] text-slate-500">${r.role}</span></div>
+          <div class="font-mono text-[11px] text-slate-600 break-all">HMAC-SHA256: ${r.bidx.slice(0, 32)}…</div>
         </div>
       `).join('');
     }
@@ -1286,7 +995,6 @@ CREATE POLICY "Faculty and CoE write access"
     function toggleRevealPlaintext() {
       appState.revealPlaintext = !appState.revealPlaintext;
       document.getElementById('reveal-btn-label').textContent = appState.revealPlaintext ? 'Mask Session View' : 'Decrypt Session View';
-      addAudit(`${appState.revealPlaintext ? 'Decrypted' : 'Masked'} Crypto DB Inspector view`, 'info');
       renderCryptoRows();
     }
 
@@ -1295,144 +1003,53 @@ CREATE POLICY "Faculty and CoE write access"
       if (!input) return;
       const bidx = await computeBlindIndex(input);
       const match = appState.cryptoRecords.find(r => r.bidx === bidx);
-      const out = document.getElementById('lookup-result');
-      if (match) {
-        out.textContent = `MATCH (${match.role}) · ${bidx.slice(0, 14)}…`;
-        addAudit(`Blind-index lookup HIT for ${match.role} (${bidx.slice(0, 10)}…)`, 'info');
-        showToast('Blind-index match found');
-      } else {
-        out.textContent = `NO MATCH · ${bidx.slice(0, 14)}…`;
-        addAudit(`Blind-index lookup MISS (${bidx.slice(0, 10)}…)`, 'warn');
-        showToast('No matching blind index');
-      }
+      document.getElementById('lookup-result').textContent = match ? `MATCH (${match.role})` : `NO MATCH · ${bidx.slice(0, 12)}…`;
+      addAudit(`Blind-index lookup ${match ? 'HIT' : 'MISS'} for ${input}`, match ? 'info' : 'warn');
     }
 
-    function copyDeployCommands() {
-      copyText(document.getElementById('ps-commands').textContent.trim());
-    }
-
-    // -----------------------------------------------------------------------
-    // 6. 60-SECOND GUIDED WALKTHROUGH & ARCHITECTURE CONTRACT HELPERS
-    // -----------------------------------------------------------------------
     const WALKTHROUGH_STEPS = [
-      {
-        step: 1,
-        title: 'Switch Role',
-        detail: 'Switch RBAC context to Placement Cell to test eligibility write scope.',
-        targetId: 'erp-workspace',
-        action: () => {
-          setErpRole('placement');
-          setErpTab('placements');
-        }
-      },
-      {
-        step: 2,
-        title: 'Filter School/Syllabus',
-        detail: 'Open Vedic & Classical Studies (BHU/Nalanda) syllabus inside the ERP.',
-        targetId: 'erp-workspace',
-        action: () => {
-          openSchoolSyllabus('vedic-phil');
-        }
-      },
-      {
-        step: 3,
-        title: 'Test Placement Cutoff',
-        detail: 'Set CGPA cutoff to 7.8 and re-evaluate student eligibility.',
-        targetId: 'erp-workspace',
-        action: () => {
-          appState.minCgpaCutoff = 7.8;
-          setErpTab('placements');
-          addAudit('Walkthrough verified Placement cutoff at 7.8 CGPA', 'info');
-        }
-      },
-      {
-        step: 4,
-        title: 'Run HMAC Lookup',
-        detail: 'Compute HMAC-SHA256 blind index for 26R26CS041 and verify match.',
-        targetId: 'crypto-inspector',
-        action: async () => {
-          document.getElementById('lookup-username').value = '26R26CS041';
-          await runBlindLookupTest();
-        }
-      },
-      {
-        step: 5,
-        title: 'Inspect Audit Log',
-        detail: 'Review chronological RBAC & crypto events in the Live Audit Log.',
-        targetId: 'crypto-inspector',
-        action: () => {
-          addAudit('Completed 60-second recruiter walkthrough verification', 'info');
-        }
-      }
+      { step: 1, title: 'Switch Role', detail: 'Switch RBAC context to Placement Cell.', targetId: 'erp-workspace', action: () => { setErpRole('placement'); setErpTab('placements'); } },
+      { step: 2, title: 'Filter School', detail: 'Open Vedic & Classical Studies syllabus.', targetId: 'erp-workspace', action: () => openSchoolSyllabus('vedic-phil') },
+      { step: 3, title: 'Cutoff Test', detail: 'Set CGPA cutoff to 7.8.', targetId: 'erp-workspace', action: () => { appState.minCgpaCutoff = 7.8; setErpTab('placements'); } },
+      { step: 4, title: 'HMAC Lookup', detail: 'Verify blind index for 26R26CS041.', targetId: 'crypto-inspector', action: () => runBlindLookupTest() },
+      { step: 5, title: 'Audit Log', detail: 'Review chronological events.', targetId: 'crypto-inspector', action: () => addAudit('Walkthrough verified', 'info') }
     ];
-
     let walkthroughIndex = 0;
 
     function renderWalkthrough() {
-      const container = document.getElementById('walkthrough-steps');
-      const caption = document.getElementById('walkthrough-caption');
-      if (!container || !caption) return;
-
       const current = WALKTHROUGH_STEPS[walkthroughIndex] || WALKTHROUGH_STEPS[0];
-      caption.textContent = `Step ${current.step} of ${WALKTHROUGH_STEPS.length}: ${current.detail}`;
-
-      container.innerHTML = WALKTHROUGH_STEPS.map((s, idx) => {
-        const isActive = idx === walkthroughIndex;
-        const isDone = idx < walkthroughIndex;
-        const cls = isActive
-          ? 'border-slate-900 bg-white text-slate-900'
-          : isDone
-            ? 'border-emerald-200 bg-emerald-50/50 text-slate-800'
-            : 'border-slate-200 bg-white/70 text-slate-500';
-        return `
-          <button type="button" onclick="jumpWalkthroughStep(${idx})" class="rounded-xl border p-3 text-left transition-colors ${cls}">
-            <div class="flex items-center justify-between text-[10px] font-bold uppercase tracking-wide">
-              <span>Step ${s.step}</span>
-              <span>${isActive ? 'Active' : isDone ? 'Done' : 'Ready'}</span>
-            </div>
-            <div class="mt-1 text-xs font-semibold">${s.title}</div>
-          </button>
-        `;
-      }).join('');
+      document.getElementById('walkthrough-caption').textContent = `Step ${current.step} of 5: ${current.detail}`;
+      document.getElementById('walkthrough-steps').innerHTML = WALKTHROUGH_STEPS.map((s, idx) => `
+        <button type="button" onclick="jumpWalkthroughStep(${idx})" class="rounded-xl border p-3 text-left ${idx === walkthroughIndex ? 'border-slate-900 bg-white text-slate-900' : 'border-slate-200 bg-white/70 text-slate-500'}">
+          <div class="text-[10px] font-bold uppercase">Step ${s.step}</div>
+          <div class="mt-1 text-xs font-semibold">${s.title}</div>
+        </button>
+      `).join('');
     }
 
     async function jumpWalkthroughStep(idx) {
-      walkthroughIndex = Math.max(0, Math.min(WALKTHROUGH_STEPS.length - 1, idx));
-      const step = WALKTHROUGH_STEPS[walkthroughIndex];
-      await step.action();
+      walkthroughIndex = idx;
+      await WALKTHROUGH_STEPS[idx].action();
       renderWalkthrough();
-      const el = document.getElementById(step.targetId);
-      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     }
 
     async function runNextWalkthroughStep() {
-      const step = WALKTHROUGH_STEPS[walkthroughIndex];
-      await step.action();
-      const el = document.getElementById(step.targetId);
-      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      await WALKTHROUGH_STEPS[walkthroughIndex].action();
       walkthroughIndex = (walkthroughIndex + 1) % WALKTHROUGH_STEPS.length;
       renderWalkthrough();
     }
 
     function resetWalkthroughDemo() {
       walkthroughIndex = 0;
-      appState.minCgpaCutoff = 7.5;
-      appState.librarySchoolFilter = 'ALL';
-      appState.revealPlaintext = false;
-      document.getElementById('reveal-btn-label').textContent = 'Decrypt Session View';
       setErpRole('student');
       setErpTab('admissions');
-      renderCryptoRows();
       renderWalkthrough();
-      showToast('Walkthrough & ERP demo reset');
     }
 
     function copyContractSql() {
-      const sql = document.getElementById('contract-sql-preview')?.textContent || '';
-      copyText(sql.trim());
+      copyText(document.getElementById('contract-sql-preview')?.textContent.trim() || '');
     }
 
-    // Boot
     (async function init() {
       renderSchools();
       renderErpChrome();
