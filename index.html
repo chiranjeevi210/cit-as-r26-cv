@@ -354,15 +354,21 @@ CREATE POLICY "Public read placements" ON public.placement_records FOR SELECT US
     </div>
   </footer>
 
-  <script>
+ <script>
     const STORAGE_KEY = 'htvas_r26_ds_config_v1';
     const DEFAULT_SUPABASE_URL = 'https://olzzceayppfnugnpgwxv.supabase.co';
-    const DEFAULT_SUPABASE_KEY = 'sb_publishable_YOUR_KEY_HERE'; // Replace with your Publishable or legacy anon key
+    const DEFAULT_SUPABASE_KEY = 'sb_publishable_BCr_pbHjvjNVjXNR3nTUWw_vAYa1379';
 
     function loadSavedDataSourceConfig() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return { fetchMode: 'hybrid', supabaseUrl: DEFAULT_SUPABASE_URL, supabaseAnonKey: DEFAULT_SUPABASE_KEY };
+        if (!raw) {
+          return {
+            fetchMode: 'hybrid',
+            supabaseUrl: DEFAULT_SUPABASE_URL,
+            supabaseAnonKey: DEFAULT_SUPABASE_KEY
+          };
+        }
         const parsed = JSON.parse(raw);
         return {
           fetchMode: parsed.fetchMode || 'hybrid',
@@ -370,14 +376,17 @@ CREATE POLICY "Public read placements" ON public.placement_records FOR SELECT US
           supabaseAnonKey: (parsed.supabaseAnonKey || DEFAULT_SUPABASE_KEY).trim()
         };
       } catch {
-        return { fetchMode: 'hybrid', supabaseUrl: https://olzzceayppfnugnpgwxv.supabase.co , supabaseAnonKey: sb_publishable_BCr_pbHjvjNVjXNR3nTUWw_vAYa1379 };
+        return {
+          fetchMode: 'hybrid',
+          supabaseUrl: DEFAULT_SUPABASE_URL,
+          supabaseAnonKey: DEFAULT_SUPABASE_KEY
+        };
       }
     }
 
     function persistDataSourceConfig(cfg) {
       try { localStorage.setItem(STORAGE_KEY, JSON.stringify(cfg)); } catch {}
     }
-
     const CREDENTIALS = [
       { title: '5G Mobile Networks Specialization', issuer: 'LearnQuest', date: 'Nov 26, 2026', id: 'JL36LWC90HVL', type: 'specialization', domain: '5G & Smart Grid' },
       { title: 'IBM AI Developer Professional Certificate', issuer: 'IBM Skills Network', date: 'Jun 29, 2026', id: 'E06UAT9KFM8S', type: 'professional-cert', domain: 'AI & ML' },
